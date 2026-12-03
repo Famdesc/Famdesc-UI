@@ -1,8 +1,8 @@
 export const SITE = {
-  title: "Famdesc - People-Centered Technology & Premium Audio",
-  tagline: "Premium audio today, private family technology for tomorrow",
+  title: "Famdesc — Family Platform and FSA Audio",
+  tagline: "FSA audio and a family platform in private testing",
   description:
-    "Famdesc is a people-centered technology company starting with premium audio products through Famdesc Sound Authority while building toward a private family social platform.",
+    "Famdesc is a people-centered technology company starting with premium audio products through Famdesc Sound Authority while testing its family social platform with invited families.",
   description_short:
     "Famdesc builds people-centered technology, beginning with premium FSA audio products.",
   url: "https://famdesc.com",

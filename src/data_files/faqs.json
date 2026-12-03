@@ -3,23 +3,27 @@
   "faqs": [
     {
       "question": "What is Famdesc today?",
-      "answer": "Famdesc is a people-centered technology company. We are beginning with premium audio products through Famdesc Sound Authority while continuing to build toward a private family social platform."
+      "answer": "Famdesc develops people-centered technology, including FSA audio products and a family social platform now in private testing with invited families."
     },
     {
-      "question": "What is the long-term vision for the Famdesc social platform?",
-      "answer": "The Famdesc social platform is in development. It remains part of the long-term mission, but the current public product focus is FSA Line One Pro and the Famdesc Sound Authority audio line."
+      "question": "Can I use the family platform now?",
+      "answer": "A small group of invited families is testing family trees, memories, photos and messaging. You can request early access, but submitting the form does not create an account or guarantee an invitation."
     },
     {
-      "question": "How does Famdesc approach privacy and data security across its devices?",
-      "answer": "Privacy is central to the future family platform. Until that platform is available, we avoid presenting Famdesc as an active social network and keep current product messaging focused on FSA audio."
+      "question": "What happens after I request beta access?",
+      "answer": "We review requests and contact selected participants by email. Invited relatives then pass the access check, create and verify a Famdesc account, and accept their family invitation."
+    },
+    {
+      "question": "Who can see family content?",
+      "answer": "Family trees and group chats require membership. Memories and photos use additional visibility rules; a private memory is visible only to its creator. The beta is being tested before wider access."
     },
     {
       "question": "What does FSA mean?",
-      "answer": "FSA means Famdesc Sound Authority. It is the first premium technology line within the Famdesc ecosystem."
+      "answer": "FSA means Famdesc Sound Authority, the first audio product line in the Famdesc ecosystem."
     },
     {
-      "question": "Where can I purchase FSA products and what are their manufacturing quality standards?",
-      "answer": "FSA Line One Pro is prepared for Amazon FBA distribution, but there is no public Amazon listing yet. It is designed to meet CE, FCC, RoHS and WEEE compliance requirements while updated supplier PDF documentation is requested."
+      "question": "Where can I buy FSA products?",
+      "answer": "FSA Line One Pro is prepared for Amazon FBA distribution, but there is no public Amazon listing yet. Updated supplier documentation is still being reviewed."
     }
   ]
 }

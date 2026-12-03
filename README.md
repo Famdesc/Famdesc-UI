@@ -2,7 +2,15 @@
 
 ![Famdesc](https://raw.githubusercontent.com/nardis9501/Famdesc-images/refs/heads/main/famdesc.jpeg)
 
-Famdesc is a people-centered technology company starting with premium audio products through Famdesc Sound Authority while building toward a private family social platform.
+Famdesc is a people-centered technology company developing FSA audio products and testing a family social platform privately with invited families.
+
+## Family beta and development articles
+
+The home pages in English, Spanish, and French explain the limited family beta and link to the waitlist. The waitlist keeps FSA product interest separate from family beta interest; submitting it does not create an app account or guarantee an invitation. Selected families receive access instructions separately.
+
+Development articles live in `src/content/blog/en`, `src/content/blog/es`, and `src/content/blog/fr`. Add one Markdown file per language with the same basename and the frontmatter required by `src/content/config.ts`. State only verified progress, avoid private family data, and run `npm run build` before publishing. Article pages already offer Facebook, X, LinkedIn, and copy-link sharing; their share links use each article's canonical URL.
+
+The waitlist posts to the existing Google Apps Script endpoint. Its source is in `scripts/google-apps-script/contact-waitlist-webapp.gs`; the December 2026 version validates and records the explicit updates consent. Deploy that script version to the active Apps Script web app before publishing the updated waitlist, then submit one test request for each interest option and confirm the sheet records the consent and selected interest. The family beta candidate selection and Cloudflare Access allowlist are still handled manually.
 
 
 **[View Live Demo](https://famdesc.com)**

@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import Icon from "../../ui/icons/Icon.astro";
 
 const { content, author, role, avatarSrc } = Astro.props;
@@ -24,12 +23,13 @@ interface Props {
   <div class="mt-6">
     <div class="flex items-center">
       <div class="flex-shrink-0">
-        <Image
+        <img
           class="h-8 w-8 rounded-full"
           src={avatarSrc}
           alt="Avatar Description"
           loading={"eager"}
-          inferSize
+          width="32"
+          height="32"
         />
       </div>
       <div class="ms-4 grow">

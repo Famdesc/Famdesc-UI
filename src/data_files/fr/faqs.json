@@ -2,24 +2,28 @@
   "subTitle": "Posez-nous toutes vos questions sur notre marque et nos services, et recevez des réponses précises.",
   "faqs": [
     {
-      "question": "Qu'est-ce que Famdesc aujourd'hui ?",
-      "answer": "Famdesc est une entreprise technologique centrée sur les personnes et les familles. Nous commençons avec des produits audio premium via Famdesc Sound Authority tout en construisant une future plateforme sociale familiale privée."
+      "question": "Qu’est-ce que Famdesc aujourd’hui ?",
+      "answer": "Famdesc développe des technologies centrées sur les personnes : les produits audio FSA et une plateforme sociale familiale déjà testée en privé par des familles invitées."
     },
     {
-      "question": "Quelle est la vision à long terme de la plateforme sociale Famdesc ?",
-      "answer": "La plateforme sociale Famdesc est en développement. Elle reste une partie importante de la mission à long terme, mais l'objectif public actuel est FSA Line One Pro et la ligne audio Famdesc Sound Authority."
+      "question": "Puis-je déjà utiliser la plateforme familiale ?",
+      "answer": "Un petit groupe de familles invitées teste arbres, souvenirs, photos et messages. Vous pouvez demander un accès anticipé, mais le formulaire ne crée pas de compte et ne garantit pas une invitation."
     },
     {
-      "question": "Comment Famdesc aborde-t-elle la confidentialité et la sécurité des données sur ses appareils ?",
-      "answer": "La confidentialité est centrale pour la future plateforme familiale. Tant que cette plateforme n'est pas disponible, nous évitons de présenter Famdesc comme un réseau social actif et concentrons le message actuel sur l'audio FSA."
+      "question": "Que se passe-t-il après ma demande d’accès ?",
+      "answer": "Nous examinons les demandes et contactons par e-mail les personnes sélectionnées. Les proches invités passent le contrôle d’accès, créent et vérifient leur compte Famdesc, puis acceptent leur invitation familiale."
+    },
+    {
+      "question": "Qui peut voir le contenu familial ?",
+      "answer": "Les arbres et discussions familiales nécessitent une adhésion. Les souvenirs et photos ont des règles supplémentaires ; un souvenir privé n’est visible que par son auteur. La bêta est testée avant un accès plus large."
     },
     {
       "question": "Que signifie FSA ?",
-      "answer": "FSA signifie Famdesc Sound Authority. C'est la première ligne technologique premium de l'écosystème Famdesc."
+      "answer": "FSA signifie Famdesc Sound Authority, la première gamme de produits audio de l’écosystème Famdesc."
     },
     {
-      "question": "Où puis-je acheter les produits FSA et quels sont leurs standards de qualité de fabrication ?",
-      "answer": "FSA Line One Pro est préparé pour une distribution Amazon FBA, mais aucun listing public n'est disponible pour le moment. Le produit est conçu pour répondre aux exigences CE, FCC, RoHS et WEEE pendant que les PDFs fournisseur actualisés sont demandés."
+      "question": "Où puis-je acheter les produits FSA ?",
+      "answer": "FSA Line One Pro est préparé pour une distribution Amazon FBA, mais aucune page de vente publique n’existe encore. Nous examinons la documentation fournisseur actualisée."
     }
   ]
 }

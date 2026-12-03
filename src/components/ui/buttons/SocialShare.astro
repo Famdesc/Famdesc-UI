@@ -3,8 +3,16 @@ import Icon from "@components/ui/icons/Icon.astro";
 // Destructure the properties from Astro.props
 const {
   pageTitle,
-  title = Astro.currentLocale === "fr" ? "Partager" : "Share",
+  title = Astro.currentLocale === "fr" ? "Partager" : Astro.currentLocale === "es" ? "Compartir" : "Share",
 } = Astro.props;
+const sharedUrl = encodeURIComponent(Astro.url.href);
+const sharedTitle = encodeURIComponent(pageTitle);
+const locale: 'en' | 'es' | 'fr' = Astro.url.pathname.startsWith('/es/') ? 'es' : Astro.url.pathname.startsWith('/fr/') ? 'fr' : 'en';
+const labels = {
+  en: { share: 'Share on', copy: 'Copy link', copied: 'Copied' },
+  es: { share: 'Compartir en', copy: 'Copiar enlace', copied: 'Copiado' },
+  fr: { share: 'Partager sur', copy: 'Copier le lien', copied: 'Copié' },
+}[locale];
 
 // Define TypeScript interface for the properties
 interface Props {
@@ -21,17 +29,17 @@ type SocialPlatform = {
 const socialPlatforms: SocialPlatform[] = [
   {
     name: "Facebook",
-    url: `https://www.facebook.com/share.php?u=${Astro.url}&title=${pageTitle}`,
+    url: `https://www.facebook.com/sharer/sharer.php?u=${sharedUrl}`,
     svg: "facebook",
   },
   {
     name: "X",
-    url: `https://twitter.com/home/?status=${pageTitle}${Astro.url}`,
+    url: `https://twitter.com/intent/tweet?text=${sharedTitle}&url=${sharedUrl}`,
     svg: "x",
   },
   {
     name: "LinkedIn",
-    url: `https://www.linkedin.com/shareArticle?mini=true&url=${Astro.url}&title=${pageTitle}`,
+    url: `https://www.linkedin.com/sharing/share-offsite/?url=${sharedUrl}`,
     svg: "linkedIn",
   },
 ];
@@ -60,9 +68,11 @@ const socialPlatforms: SocialPlatform[] = [
           <a
             class="flex items-center gap-x-3.5 rounded-lg px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-200 focus:bg-neutral-100  focus:outline-none dark:text-neutral-300 dark:hover:bg-neutral-700 dark:hover:text-neutral-300 dark:focus:bg-neutral-700 "
             href={platform.url}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             <Icon name={platform.svg} />
-            Share on {platform.name}
+            {labels.share} {platform.name}
           </a>
         ))
       }
@@ -71,7 +81,7 @@ const socialPlatforms: SocialPlatform[] = [
       <button
         type="button"
         class="js-clipboard hover:text-dark focus-visible:ring-secondary group inline-flex w-full items-center gap-x-3.5 rounded-lg px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-200 focus:bg-neutral-100 focus:outline-none focus-visible:outline-none focus-visible:ring-1 dark:text-neutral-300 dark:hover:bg-neutral-700 dark:hover:text-neutral-300 dark:focus:bg-neutral-700"
-        data-clipboard-success-text="Copied"
+        data-clipboard-success-text={labels.copied}
       >
         <svg
           class="js-clipboard-default h-4 w-4 transition group-hover:rotate-6"
@@ -103,7 +113,7 @@ const socialPlatforms: SocialPlatform[] = [
         >
           <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
-        <span class="js-clipboard-success-text">Copy link</span>
+        <span class="js-clipboard-success-text">{labels.copy}</span>
       </button>
     </div>
   </div>
