@@ -111,7 +111,7 @@ This update enhances the accessibility and usability of the Famdesc platform for
 
 #### Screenshots
 
-![Contact Us page with Spanish translations](https://raw.githubusercontent.com/nardis9501/Famdesc-images/main/blog/contact-screenshot.avif)
+![Contact Us page with Spanish translations](/images/blog/contact-screenshot.avif)
 
 ### Conclusion
 

@@ -12,6 +12,8 @@ Development articles live in `src/content/blog/en`, `src/content/blog/es`, and `
 
 The waitlist posts to the existing Google Apps Script endpoint. Its source is in `scripts/google-apps-script/contact-waitlist-webapp.gs`; the December 2026 version validates and records the explicit updates consent. Deploy that script version to the active Apps Script web app before publishing the updated waitlist, then submit one test request for each interest option and confirm the sheet records the consent and selected interest. The family beta candidate selection and Cloudflare Access allowlist are still handled manually.
 
+Page images are served from `src/images` or `public/images`; the build does not depend on remote portrait hosts. The former external screenshot in the multilingual blog now lives at `public/images/blog/contact-screenshot.avif`. Product pages no longer render unverified testimonials paired with stock portraits. To preview locally, run `npm run dev -- --host 127.0.0.1 --port 4321` and open `http://127.0.0.1:4321/`.
+
 
 **[View Live Demo](https://famdesc.com)**
 

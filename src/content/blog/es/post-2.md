@@ -111,7 +111,7 @@ Esta actualización mejora la accesibilidad y usabilidad de la plataforma Famdes
 
 #### Screenshots
 
-![Página "Contáctanos" con traducciones al español](https://raw.githubusercontent.com/nardis9501/Famdesc-images/main/blog/contact-screenshot.avif)
+![Página "Contáctanos" con traducciones al español](/images/blog/contact-screenshot.avif)
 
 ### Conclusión
 
