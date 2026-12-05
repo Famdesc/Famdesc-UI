@@ -9,7 +9,7 @@
  * - WAITLIST_SHEET_NAME: Waitlist
  */
 
-const SCRIPT_VERSION = "2026-12-03-family-beta-consent-1";
+const SCRIPT_VERSION = "2026-12-05-newsletter-prep-1";
 
 const CONFIG = {
   contactSheetName: getProperty_("CONTACT_SHEET_NAME", "Contact Submissions"),
@@ -25,7 +25,9 @@ const CONFIG = {
   maxMessageLength: 5000,
 };
 
-function doGet() {
+function doGet(e) {
+  const unsubscribeToken = clean_(e && e.parameter && e.parameter.unsubscribe);
+  if (unsubscribeToken) return unsubscribe_(unsubscribeToken);
   return json_({
     success: true,
     service: "Famdesc contact and waitlist API",
@@ -326,6 +328,8 @@ function saveWaitlistSubmission_(data) {
     "Language",
     "Updates Consent",
     "Consent Recorded At",
+    "Unsubscribe Token",
+    "Unsubscribed At",
   ]);
   sheet.appendRow([
     new Date(),
@@ -335,7 +339,63 @@ function saveWaitlistSubmission_(data) {
     data.language,
     data.updatesConsent,
     new Date(),
+    Utilities.getUuid(),
+    "",
   ]);
+}
+
+/** Prepare an editorial campaign in the Newsletter Drafts sheet. This function never sends email. */
+function prepareNewsletterDrafts(article) {
+  if (!article || !/^https:\/\/famdesc\.com\//.test(article.url || "") ||
+      !clean_(article.id) || !clean_(article.title) || !clean_(article.summary)) {
+    throw new Error("Provide id, title, summary and a famdesc.com article URL.");
+  }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const source = getSheet_(CONFIG.waitlistSheetName);
+    const drafts = getSheet_("Newsletter Drafts");
+    const headers = ["Campaign ID", "Email", "Subject", "Preview", "Article URL", "Unsubscribe URL", "Status", "Prepared At"];
+    ensureHeaders_(drafts, headers);
+    const existing = drafts.getLastRow() > 1 ? drafts.getRange(2, 1, drafts.getLastRow() - 1, 2).getValues() : [];
+    const seen = new Set(existing.map((row) => clean_(row[0]) + "|" + clean_(row[1]).toLowerCase()));
+    if (source.getLastRow() < 2) return { prepared: 0 };
+    const rows = source.getRange(2, 1, source.getLastRow() - 1, Math.max(source.getLastColumn(), 9)).getValues();
+    const latest = new Map();
+    rows.forEach((row, index) => {
+      const email = clean_(row[2]).toLowerCase();
+      if (isValidEmail_(email)) latest.set(email, { row, sheetRow: index + 2 });
+    });
+    const output = [];
+    latest.forEach(({ row, sheetRow }, email) => {
+      if (clean_(row[5]).toLowerCase() !== "yes" || row[8] || seen.has(article.id + "|" + email)) return;
+      let token = clean_(row[7]);
+      if (!token) {
+        token = Utilities.getUuid();
+        source.getRange(sheetRow, 8).setValue(token);
+      }
+      const base = ScriptApp.getService().getUrl();
+      output.push([article.id, email, article.title, article.summary, article.url,
+        base + "?unsubscribe=" + encodeURIComponent(token), "draft", new Date()]);
+    });
+    if (output.length) drafts.getRange(drafts.getLastRow() + 1, 1, output.length, headers.length).setValues(output);
+    return { prepared: output.length };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function unsubscribe_(token) {
+  const sheet = getSheet_(CONFIG.waitlistSheetName);
+  if (sheet.getLastRow() < 2) return json_({ success: false, message: "Link not found." });
+  const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, Math.max(sheet.getLastColumn(), 9)).getValues();
+  const match = rows.findIndex((row) => clean_(row[7]) === token);
+  if (match < 0) return json_({ success: false, message: "Link not found." });
+  const email = clean_(rows[match][2]).toLowerCase();
+  rows.forEach((row, index) => {
+    if (clean_(row[2]).toLowerCase() === email) sheet.getRange(index + 2, 9).setValue(new Date());
+  });
+  return ContentService.createTextOutput("You have been unsubscribed from Famdesc updates.");
 }
 
 function getSheet_(name) {

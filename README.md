@@ -12,6 +12,12 @@ Development articles live in `src/content/blog/en`, `src/content/blog/es`, and `
 
 The waitlist posts to the existing Google Apps Script endpoint. Its source is in `scripts/google-apps-script/contact-waitlist-webapp.gs`; the December 2026 version validates and records explicit updates consent. The active web app was updated to Apps Script version 22 on December 5, 2026, and its GET endpoint reports `2026-12-03-family-beta-consent-1`. Before publishing the updated waitlist, submit one test request for each interest option and confirm the sheet records the consent and selected interest. The family beta candidate selection and Cloudflare Access allowlist are still handled manually.
 
+## Newsletter preparation
+
+The next Apps Script revision adds unsubscribe tokens to new waitlist rows and a manual `prepareNewsletterDrafts(article)` function. Pass an object with `id`, `title`, `summary`, and a `https://famdesc.com/` article URL. It selects only the latest row per email with `Updates Consent = yes` and no unsubscribe date, then writes one row per recipient to `Newsletter Drafts`. Repeating the same campaign ID does not create duplicate drafts. This function has no mail-sending call, trigger, or schedule; `Status` stays `draft`. Review the draft sheet before adding a separate sender in a later release. The unsubscribe URL marks all rows for that address as unsubscribed. Publish the Apps Script revision before using it; the public version 22 does not include this preparation flow.
+
+Article popularity is a separate block: public articles currently provide bookmarks and sharing, but no shared likes counter. Store votes and per-article totals in D1 through the API, then rank articles by recent engagement. Do not infer popularity from local bookmarks.
+
 Page images are served from `src/images` or `public/images`; the build does not depend on remote portrait hosts. The former external screenshot in the multilingual blog now lives at `public/images/blog/contact-screenshot.avif`. Product pages no longer render unverified testimonials paired with stock portraits. To preview locally, run `npm run dev -- --host 127.0.0.1 --port 4321` and open `http://127.0.0.1:4321/`.
 
 
