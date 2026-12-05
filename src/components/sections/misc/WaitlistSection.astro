@@ -70,6 +70,10 @@ const optionClass = "bg-white text-neutral-800 dark:bg-neutral-800 dark:text-neu
             <option class={optionClass} value="Famdesc Social Platform">{copy.social}</option>
             <option class={optionClass} value="Both">{copy.both}</option>
           </select>
+          <label class="flex items-start gap-3 text-sm leading-6 text-neutral-600 dark:text-neutral-300">
+            <input type="checkbox" name="updatesConsent" value="yes" required class="mt-1 accent-salmon-500" />
+            <span>{copy.consent}</span>
+          </label>
           {
             turnstileSiteKey && (
               <div
@@ -136,3 +140,11 @@ const optionClass = "bg-white text-neutral-800 dark:bg-neutral-800 dark:text-neu
     </div>
   </div>
 </section>
+
+<script>
+  const interest = new URLSearchParams(window.location.search).get("interest");
+  if (interest === "social") {
+    const select = document.querySelector<HTMLSelectElement>('form[data-form-type="waitlist"] select[name="interest"]');
+    if (select) { select.value = "Famdesc Social Platform"; select.dispatchEvent(new Event("change", { bubbles: true })); }
+  }
+</script>

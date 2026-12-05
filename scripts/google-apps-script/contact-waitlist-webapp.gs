@@ -9,7 +9,7 @@
  * - WAITLIST_SHEET_NAME: Waitlist
  */
 
-const SCRIPT_VERSION = "2026-06-22-contact-email-1";
+const SCRIPT_VERSION = "2026-12-03-family-beta-consent-1";
 
 const CONFIG = {
   contactSheetName: getProperty_("CONTACT_SHEET_NAME", "Contact Submissions"),
@@ -99,7 +99,7 @@ function doPost(e) {
       return json_({
         success: true,
         message:
-          "Thank you for joining the Famdesc waitlist. We will keep you updated about FSA and the future social platform.",
+          "Your request was received. Selected family beta participants will receive a separate invitation.",
         formType: "waitlist",
       });
     }
@@ -151,6 +151,7 @@ function normalizePayload_(data) {
     message: clean_(data.message),
     inquiryType: clean_(data.inquiryType),
     interest: clean_(data.interest),
+    updatesConsent: clean_(data.updatesConsent).toLowerCase(),
     language: clean_(data.language || "en"),
     honeypot: clean_(data.companyFax || data.website),
     turnstileToken: clean_(data.turnstileToken),
@@ -193,8 +194,13 @@ function validatePayload_(data) {
     }
   }
 
-  if (data.formType === "waitlist" && !data.interest) {
-    errors.interest = "Please choose an interest.";
+  if (data.formType === "waitlist") {
+    if (["FSA Line One Pro", "Famdesc Social Platform", "Both"].indexOf(data.interest) === -1) {
+      errors.interest = "Please choose an interest.";
+    }
+    if (data.updatesConsent !== "yes") {
+      errors.updatesConsent = "Consent is required for updates.";
+    }
   }
 
   return {
@@ -318,6 +324,8 @@ function saveWaitlistSubmission_(data) {
     "Email",
     "Interest",
     "Language",
+    "Updates Consent",
+    "Consent Recorded At",
   ]);
   sheet.appendRow([
     new Date(),
@@ -325,6 +333,8 @@ function saveWaitlistSubmission_(data) {
     data.email,
     data.interest,
     data.language,
+    data.updatesConsent,
+    new Date(),
   ]);
 }
 

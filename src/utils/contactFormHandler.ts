@@ -150,8 +150,10 @@ function validateForm(form: HTMLFormElement, turnstileEnabled: boolean) {
     }
   }
 
-  if (formType === "waitlist" && !getValue(form, "interest")) {
-    errors.interest = "Please choose an interest.";
+  if (formType === "waitlist") {
+    if (!getValue(form, "interest")) errors.interest = "Please choose an interest.";
+    const consent = form.elements.namedItem("updatesConsent");
+    if (!(consent instanceof HTMLInputElement) || !consent.checked) errors.updatesConsent = "Please agree to receive the selected updates.";
   }
 
   if (turnstileEnabled && !turnstileToken) {

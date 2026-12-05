@@ -10,6 +10,7 @@ import MainSection from "@components/ui/blocks/MainSection.astro";
 import FAQ from "@components/sections/misc/FAQ.astro";
 import AnnouncementBanner from "@components/ui/banners/AnnouncementBanner.astro";
 import heroImage from "@images/hero-image-light.avif";
+import founderAvatar from "@images/blog/nardis.avif";
 import heroImageDark from "@images/hero-image-dark.avif";
 import faqs from "@data/fr/faqs.json";
 import features from "@data/fr/features.json";
@@ -19,15 +20,10 @@ import ClientsSliderSection from "@/components/sections/landing/ClientsSliderSec
 import TestimonialData from "@utils/testimonialsData";
 import { famdescPromo } from "@/videos/videosLink";
 
-const avatarSrcs: Array<string> = [
-  "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=2&w=300&h=300&q=80",
-  "https://images.unsplash.com/photo-1531927557220-a9e23c1e4794?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=2&w=300&h=300&q=80",
-  "https://images.unsplash.com/photo-1541101767792-f9b2b1c4f127?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&&auto=format&fit=facearea&facepad=3&w=300&h=300&q=80",
-  "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=2&w=300&h=300&q=80",
-];
+
 ---
 
-<MainLayout lang="fr">
+<MainLayout title="Bêta familiale Famdesc et audio FSA" meta="Famdesc teste sa plateforme familiale avec des familles invitées. Demandez un accès limité à la bêta, suivez les progrès et découvrez les produits audio FSA." lang="fr">
   <AnnouncementBanner
     title="Fièrement Open Source"
     btnId="dismiss-button"
@@ -37,24 +33,34 @@ const avatarSrcs: Array<string> = [
 
   <HeroSection
     title=`<span class="text-salmon-500 dark:text-salmon-400">Famdesc:</span> Technologie pour les gens. Conçue pour les familles.`
-    subTitle="Famdesc est une entreprise technologique centrée sur les personnes et les familles. Nous commençons avec des produits audio premium via FSA tout en construisant une future plateforme sociale familiale privée."
+    subTitle="Le réseau social familial Famdesc est en phase de test privé. Les familles peuvent créer leur arbre, préserver souvenirs et photos et communiquer dans des espaces protégés. L’accès anticipé est limité et examiné individuellement."
     primaryBtn="Explorer FSA Line One Pro"
     primaryBtnURL="/fr/products/fsa-line-one-pro"
-    secondaryBtn="Rejoindre la liste"
+    secondaryBtn="Demander l’accès à la bêta familiale"
     secondaryBtnURL="/fr/waitlist"
-    withReview={true}
-    avatars={avatarSrcs}
-    rating=`<span class="font-bold">4.8</span> / 5`
-    starCount={4}
-    reviews=`Basé sur plus de <span class="font-bold">12.8k</span> avis`
+    withReview={false}
     src={heroImage}
     srcDark={heroImageDark}
     alt="Bannière de l’entreprise technologique Famdesc montrant un laboratoire lumineux et minimaliste avec des diagrammes holographiques et le logo de la marque."
   />
 
+  <section class="mx-auto grid max-w-6xl gap-5 px-4 py-10 md:grid-cols-[1.4fr_1fr]" aria-label="Famdesc family beta">
+    <div class="rounded-2xl border border-salmon-400/40 bg-white p-7 shadow-sm dark:bg-neutral-800">
+      <p class="mb-3 text-sm font-bold uppercase tracking-wide text-salmon-600 dark:text-salmon-400">Famdesc Beta</p>
+      <h2 class="text-2xl font-bold text-neutral-800 dark:text-neutral-100">Les liens familiaux, déjà en test privé</h2>
+      <p class="mt-3 leading-7 text-neutral-600 dark:text-neutral-300">Famdesc passe du développement à ses premiers essais en famille. Les proches invités peuvent construire leur arbre, préserver leurs souvenirs, partager des photos et communiquer. Demandez un accès anticipé à la bêta limitée ; une invitation n’est pas automatique.</p>
+      <a class="mt-5 inline-flex rounded-lg bg-salmon-400 px-5 py-3 font-semibold text-neutral-800 hover:bg-salmon-500" href="/fr/waitlist?interest=social">Demander l’accès à la bêta</a>
+    </div>
+    <div class="rounded-2xl border border-neutral-300 bg-white p-7 shadow-sm dark:border-neutral-700 dark:bg-neutral-800">
+      <h2 class="text-2xl font-bold text-neutral-800 dark:text-neutral-100">Suivez le développement</h2>
+      <p class="mt-3 leading-7 text-neutral-600 dark:text-neutral-300">Découvrez les progrès confirmés, les nouvelles du pilote et les décisions qui façonnent Famdesc.</p>
+      <a class="mt-5 inline-flex font-semibold text-salmon-600 underline underline-offset-4 dark:text-salmon-400" href="/fr/blog">Lire le blog</a>
+    </div>
+  </section>
+
   <FeaturesGeneral
     title="Famdesc : Technologie pour les personnes et les familles."
-    subTitle="Famdesc construit une technologie pour les personnes et les familles. Notre première étape est FSA, une ligne audio premium conçue pour apporter une valeur réelle aujourd'hui tout en soutenant le développement à long terme d'une plateforme sociale familiale privée."
+    subTitle="FSA est notre première gamme audio. En parallèle, la plateforme familiale Famdesc est testée en privé avec des familles invitées."
     src={famdescPromo}
     alt="Vidéo promotionnelle montrant l'évolution de Famdesc : des solutions matérielles haute fidélité comme la ligne audio FSA jusqu'aux outils de l'écosystème conçus pour garder les familles connectées et en sécurité."
     features={features}
@@ -91,7 +97,7 @@ const avatarSrcs: Array<string> = [
   <ClientsSliderSection
     title="Conformité en cours"
     subTitle="FSA Line One Pro est conçu pour répondre aux exigences CE, FCC, RoHS et WEEE. Les PDFs fournisseur actualisés ont été demandés avant d'utiliser des claims de certification plus forts."
-    testimonialsData={TestimonialData.frSliderData}
+    testimonialsData={TestimonialData.frSliderData.filter(item => item.type === "certification")}
   />
 
   <MainSection
@@ -103,16 +109,16 @@ const avatarSrcs: Array<string> = [
   />
 
   <TestimonialsSection
-    title="La plateforme sociale Famdesc (en développement)"
-    subTitle="Nous développons le prochain chapitre de Famdesc : une future plateforme sociale construite sur notre socle technologique. À mesure que Famdesc Technology se développe avec des gammes comme FSA, nous continuons à bâtir des outils sociaux significatifs qui aident les familles à rester connectées."
+    title="La plateforme familiale Famdesc · bêta privée"
+    subTitle="Les premières familles invitées testent arbres, souvenirs, photos et conversations. Nous améliorons l’expérience avant d’élargir l’accès."
     testimonials={[
       {
         content:
-          "Famdesc a commencé comme une vision sociale et évolue désormais vers une entreprise technologique qui crée d'abord des produits réels. Ce parcours nous permet de financer une innovation durable et de revenir plus forts avec une plateforme conçue pour connecter les familles de manière plus profonde et pratique.",
+          "Famdesc est né du désir de préserver les histoires familiales entre générations. Sa première bêta familiale est maintenant testée sur invitation, guidée par la confidentialité et les retours réels.",
         author: "Équipe Famdesc",
         role: "Vision Technologie & Communauté",
         avatarSrc:
-          "https://raw.githubusercontent.com/nardis9501/avatar/main/yuri.avif",
+          founderAvatar.src,
       },
     ]}
     statistics={[
@@ -122,9 +128,9 @@ const avatarSrcs: Array<string> = [
           "ligne technologique lancée par Famdesc Sound Authority comme la première étape de notre stratégie parapluie.",
       },
       {
-        count: "Futur",
+        count: "Bêta privée",
         description:
-          "plateforme sociale en planification active, appuyée par l'expérience réelle de développement produit et les retours de la communauté.",
+          "plateforme familiale en test contrôlé avec des proches invités et des améliorations continues.",
       },
       {
         count: "Réel",

@@ -2,7 +2,17 @@
 
 ![Famdesc](https://raw.githubusercontent.com/nardis9501/Famdesc-images/refs/heads/main/famdesc.jpeg)
 
-Famdesc is a people-centered technology company starting with premium audio products through Famdesc Sound Authority while building toward a private family social platform.
+Famdesc is a people-centered technology company developing FSA audio products and testing a family social platform privately with invited families.
+
+## Family beta and development articles
+
+The home pages in English, Spanish, and French explain the limited family beta and link to the waitlist. The waitlist keeps FSA product interest separate from family beta interest; submitting it does not create an app account or guarantee an invitation. Selected families receive access instructions separately.
+
+Development articles live in `src/content/blog/en`, `src/content/blog/es`, and `src/content/blog/fr`. Add one Markdown file per language with the same basename and the frontmatter required by `src/content/config.ts`. State only verified progress, avoid private family data, and run `npm run build` before publishing. Article pages already offer Facebook, X, LinkedIn, and copy-link sharing; their share links use each article's canonical URL.
+
+The waitlist posts to the existing Google Apps Script endpoint. Its source is in `scripts/google-apps-script/contact-waitlist-webapp.gs`; the December 2026 version validates and records explicit updates consent. The active web app was updated to Apps Script version 22 on December 5, 2026, and its GET endpoint reports `2026-12-03-family-beta-consent-1`. Before publishing the updated waitlist, submit one test request for each interest option and confirm the sheet records the consent and selected interest. The family beta candidate selection and Cloudflare Access allowlist are still handled manually.
+
+Page images are served from `src/images` or `public/images`; the build does not depend on remote portrait hosts. The former external screenshot in the multilingual blog now lives at `public/images/blog/contact-screenshot.avif`. Product pages no longer render unverified testimonials paired with stock portraits. To preview locally, run `npm run dev -- --host 127.0.0.1 --port 4321` and open `http://127.0.0.1:4321/`.
 
 
 **[View Live Demo](https://famdesc.com)**

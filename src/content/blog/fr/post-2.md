@@ -111,7 +111,7 @@ Cette mise à jour améliore l'accessibilité et l'utilisabilité de la platefor
 
 #### Screenshots
 
-![Page "Contactez-nous" avec traductions en espagnol](https://raw.githubusercontent.com/nardis9501/Famdesc-images/main/blog/contact-screenshot.avif)
+![Page "Contactez-nous" avec traductions en espagnol](/images/blog/contact-screenshot.avif)
 
 ### Conclusion
 

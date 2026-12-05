@@ -16,6 +16,7 @@ const defaultProps = {
 // For example:
 // <MainLayout title="Custom Title" meta="Custom description." />
 const {
+  title = OG.title,
   meta = defaultProps.meta,
   structuredData = defaultProps.structuredData,
 } = Astro.props;
@@ -26,8 +27,8 @@ const author = SITE.author;
 const canonical = Astro.url.href;
 const basePath = Astro.url.pathname;
 const siteDomain = Astro.site?.hostname ?? SITE.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-const ogTitle = OG.title;
-const ogDescription = OG.description;
+const ogTitle = title;
+const ogDescription = meta;
 const socialImage = OG.image;
 
 const languages: { [key: string]: string } = {
@@ -93,7 +94,7 @@ const appleTouchIcon = await getImage({
 <Fragment set:html={alternateLanguageLinks} />
 
 <!-- Facebook Meta Tags -->
-<meta property="og:locale" content="en_US" />
+<meta property="og:locale" content={Astro.url.pathname.startsWith('/es/') ? 'es_ES' : Astro.url.pathname.startsWith('/fr/') ? 'fr_FR' : 'en_US'} />
 <meta property="og:url" content={canonical} />
 <meta property="og:type" content="website" />
 <meta property="og:title" content={ogTitle} />
