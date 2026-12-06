@@ -330,6 +330,7 @@ function saveWaitlistSubmission_(data) {
     "Consent Recorded At",
     "Unsubscribe Token",
     "Unsubscribed At",
+    "Consent Source",
   ]);
   sheet.appendRow([
     new Date(),
@@ -341,6 +342,7 @@ function saveWaitlistSubmission_(data) {
     new Date(),
     Utilities.getUuid(),
     "",
+    "Website form",
   ]);
 }
 
