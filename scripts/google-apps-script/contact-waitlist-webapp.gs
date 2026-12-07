@@ -9,7 +9,7 @@
  * - WAITLIST_SHEET_NAME: Waitlist
  */
 
-const SCRIPT_VERSION = "2026-12-05-newsletter-prep-1";
+const SCRIPT_VERSION = "2026-12-06-newsletter-sheet-1";
 
 const CONFIG = {
   contactSheetName: getProperty_("CONTACT_SHEET_NAME", "Contact Submissions"),
@@ -366,11 +366,20 @@ function prepareNewsletterDrafts(article) {
     const latest = new Map();
     rows.forEach((row, index) => {
       const email = clean_(row[2]).toLowerCase();
-      if (isValidEmail_(email)) latest.set(email, { row, sheetRow: index + 2 });
+      if (!isValidEmail_(email)) return;
+      const previous = latest.get(email) || { optedIn: false, unsubscribed: false };
+      previous.unsubscribed = previous.unsubscribed || Boolean(row[8]);
+      if (clean_(row[5]).toLowerCase() === "yes" &&
+          ["Famdesc Social Platform", "Both"].indexOf(clean_(row[3])) !== -1) {
+        previous.optedIn = true;
+        previous.row = row;
+        previous.sheetRow = index + 2;
+      }
+      latest.set(email, previous);
     });
     const output = [];
-    latest.forEach(({ row, sheetRow }, email) => {
-      if (clean_(row[5]).toLowerCase() !== "yes" || row[8] || seen.has(article.id + "|" + email)) return;
+    latest.forEach(({ row, sheetRow, optedIn, unsubscribed }, email) => {
+      if (!optedIn || unsubscribed || seen.has(article.id + "|" + email)) return;
       let token = clean_(row[7]);
       if (!token) {
         token = Utilities.getUuid();
@@ -385,6 +394,16 @@ function prepareNewsletterDrafts(article) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/** Run manually in the Apps Script editor; recipients always come from Waitlist. */
+function prepareFamilyPilotNewsletter() {
+  return prepareNewsletterDrafts({
+    id: "family-pilot-guide-2026-12",
+    title: "Una invitación especial a seguir Famdesc Family",
+    summary: "Nardis Del Campo Soler, CEO y fundador de Famdesc, te invita personalmente a seguir los avances de nuestra prueba familiar privada.",
+    url: "https://famdesc.com/es/blog/family-pilot-guide-2026/",
+  });
 }
 
 function unsubscribe_(token) {
