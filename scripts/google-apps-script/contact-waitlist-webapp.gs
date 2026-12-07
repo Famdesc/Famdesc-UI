@@ -361,7 +361,11 @@ function prepareNewsletterDrafts(article) {
     ensureHeaders_(drafts, headers);
     const existing = drafts.getLastRow() > 1 ? drafts.getRange(2, 1, drafts.getLastRow() - 1, 2).getValues() : [];
     const seen = new Set(existing.map((row) => clean_(row[0]) + "|" + clean_(row[1]).toLowerCase()));
-    if (source.getLastRow() < 2) return { prepared: 0 };
+    if (source.getLastRow() < 2) {
+      SpreadsheetApp.flush();
+      console.info(JSON.stringify({ spreadsheet: source.getParent().getUrl(), draftSheet: drafts.getName(), prepared: 0, reason: "waitlist_empty" }));
+      return { prepared: 0 };
+    }
     const rows = source.getRange(2, 1, source.getLastRow() - 1, Math.max(source.getLastColumn(), 9)).getValues();
     const latest = new Map();
     rows.forEach((row, index) => {
@@ -390,6 +394,8 @@ function prepareNewsletterDrafts(article) {
         base + "?unsubscribe=" + encodeURIComponent(token), "draft", new Date()]);
     });
     if (output.length) drafts.getRange(drafts.getLastRow() + 1, 1, output.length, headers.length).setValues(output);
+    SpreadsheetApp.flush();
+    console.info(JSON.stringify({ spreadsheet: drafts.getParent().getUrl(), draftSheet: drafts.getName(), prepared: output.length, draftRows: drafts.getLastRow() - 1 }));
     return { prepared: output.length };
   } finally {
     lock.releaseLock();
