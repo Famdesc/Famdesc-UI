@@ -402,8 +402,70 @@ function prepareFamilyPilotNewsletter() {
     id: "family-pilot-guide-2026-12",
     title: "Una invitación especial a seguir Famdesc Family",
     summary: "Nardis Del Campo Soler, CEO y fundador de Famdesc, te invita personalmente a seguir los avances de nuestra prueba familiar privada.",
-    url: "https://famdesc.com/es/blog/family-pilot-guide-2026/",
+    url: "https://famdesc.com/es/blog/es/family-pilot-guide-2026/",
   });
+}
+
+/** Manual campaign send. Never install this function as a trigger. */
+function sendPreparedFamilyNewsletter() {
+  const from = "NardisDCx@famdesc.com";
+  if (!GmailApp.getAliases().some((alias) => alias.toLowerCase() === from.toLowerCase())) {
+    throw new Error("Configure and verify " + from + " as a send-as alias on this Apps Script account first.");
+  }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const logo = UrlFetchApp.fetch("https://famdesc.com/images/famdesc-email-logo.png").getBlob().setName("famdesc-logo.png");
+    const sheet = getSheet_("Newsletter Drafts");
+    if (sheet.getLastRow() < 2) return { sent: 0, skipped: 0 };
+    ensureHeaders_(sheet, ["Campaign ID", "Email", "Subject", "Preview", "Article URL", "Unsubscribe URL", "Status", "Prepared At", "Sent At", "Error"]);
+    const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, 10).getValues();
+    let sent = 0;
+    let skipped = 0;
+    rows.forEach((row, index) => {
+      if (clean_(row[0]) !== "family-pilot-guide-2026-12" || clean_(row[6]) !== "draft") return;
+      const email = clean_(row[1]).toLowerCase();
+      if (!isNewsletterRecipientEligible_(email)) {
+        sheet.getRange(index + 2, 7).setValue("skipped");
+        skipped++;
+        return;
+      }
+      const subject = clean_(row[2]);
+      const summary = clean_(row[3]);
+      const articleUrl = clean_(row[4]);
+      const unsubscribeUrl = clean_(row[5]);
+      if (!subject || !summary || !/^https:\/\/famdesc\.com\//.test(articleUrl) || !unsubscribeUrl) throw new Error("Incomplete newsletter draft at row " + (index + 2));
+      sheet.getRange(index + 2, 7).setValue("sending");
+      SpreadsheetApp.flush();
+      try {
+        const text = "Hola,\n\nSoy Nardis Del Campo Soler, CEO y fundador de Famdesc. Te escribo personalmente porque eres parte de un pequeño grupo de invitados especiales a seguir Famdesc Family.\n\n" + summary + "\n\nLee el artículo: " + articleUrl + "\n\nLa participación en la beta se abrirá gradualmente. Gracias por acompañarnos.\n\nNardis Del Campo Soler\nCEO y fundador de Famdesc · Famdesc Family\n\nPara dejar de recibir novedades: " + unsubscribeUrl;
+      const html = '<div style="font:16px/1.6 Arial,sans-serif;max-width:600px;margin:auto;color:#292522"><div style="border-bottom:3px solid #e87e6d;padding:18px 0"><img src="cid:famdescLogo" alt="Famdesc" width="64" height="64"><strong style="color:#c86251;font-size:22px">Famdesc Family</strong></div><p>Hola,</p><p>Soy Nardis Del Campo Soler, CEO y fundador de Famdesc. Te escribo personalmente porque eres parte de un pequeño grupo de <strong>invitados especiales</strong> a seguir Famdesc Family.</p><p>' + escapeNewsletterHtml_(summary) + '</p><p><a href="' + escapeNewsletterHtml_(articleUrl) + '" style="display:inline-block;background:#e87e6d;color:white;padding:12px 18px;border-radius:8px;text-decoration:none">Leer el artículo</a></p><p>La participación en la beta se abrirá gradualmente. Gracias por acompañarnos.</p><p>Nardis Del Campo Soler<br>CEO y fundador de Famdesc · Famdesc Family</p><p style="font-size:12px;color:#666">Si prefieres no recibir más novedades, <a href="' + escapeNewsletterHtml_(unsubscribeUrl) + '">date de baja aquí</a>.</p></div>';
+      GmailApp.sendEmail(email, subject, text, { from, name: "Nardis Del Campo · Famdesc Family", htmlBody: html, replyTo: from, inlineImages: { famdescLogo: logo } });
+        sheet.getRange(index + 2, 7).setValue("sent");
+        sheet.getRange(index + 2, 9).setValue(new Date());
+        sent++;
+      } catch (error) {
+        sheet.getRange(index + 2, 7).setValue("failed");
+        sheet.getRange(index + 2, 10).setValue(String(error).slice(0, 300));
+      }
+    });
+    return { sent, skipped };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function isNewsletterRecipientEligible_(email) {
+  const sheet = getSheet_(CONFIG.waitlistSheetName);
+  if (sheet.getLastRow() < 2) return false;
+  const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, Math.max(sheet.getLastColumn(), 9)).getValues();
+  const matching = rows.filter((row) => clean_(row[2]).toLowerCase() === email);
+  return matching.length > 0 && !matching.some((row) => row[8]) && matching.some((row) =>
+    clean_(row[5]).toLowerCase() === "yes" && ["Famdesc Social Platform", "Both"].indexOf(clean_(row[3])) !== -1);
+}
+
+function escapeNewsletterHtml_(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 }
 
 function unsubscribe_(token) {
