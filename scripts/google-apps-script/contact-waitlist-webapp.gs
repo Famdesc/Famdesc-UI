@@ -2,7 +2,7 @@
  * Famdesc contact + waitlist Google Apps Script backend.
  *
  * Apps Script PropertiesService keys:
- * - CONTACT_RECIPIENT_EMAIL: contact@famdesc.com
+ * - CONTACT_RECIPIENT_EMAIL: private recipient address for contact notifications
  * - TURNSTILE_SECRET_KEY: Cloudflare Turnstile secret key, required
  * - ALLOWED_ORIGINS: comma-separated origins, e.g. https://famdesc.com,https://www.famdesc.com
  * - CONTACT_SHEET_NAME: Contact Submissions
@@ -14,7 +14,7 @@ const SCRIPT_VERSION = "2026-12-06-newsletter-sheet-1";
 const CONFIG = {
   contactSheetName: getProperty_("CONTACT_SHEET_NAME", "Contact Submissions"),
   waitlistSheetName: getProperty_("WAITLIST_SHEET_NAME", "Waitlist"),
-  recipientEmail: getProperty_("CONTACT_RECIPIENT_EMAIL", "contact@famdesc.com"),
+  recipientEmail: getProperty_("CONTACT_RECIPIENT_EMAIL", ""),
   turnstileSecret: getProperty_("TURNSTILE_SECRET_KEY", ""),
   allowedOrigins: getProperty_("ALLOWED_ORIGINS", "")
     .split(",")
@@ -408,10 +408,14 @@ function prepareFamilyPilotNewsletter() {
 
 /** Manual campaign send. Never install this function as a trigger. */
 function sendPreparedFamilyNewsletter() {
-  if (Session.getEffectiveUser().getEmail().toLowerCase() !== "nardis9501@gmail.com") {
-    throw new Error("Run this campaign from nardis9501@gmail.com, the account that owns the Famdesc send-as alias.");
+  const operator = getProperty_("NEWSLETTER_OPERATOR_EMAIL", "").toLowerCase();
+  const from = getProperty_("NEWSLETTER_FROM_EMAIL", "");
+  if (!operator || !isValidEmail_(operator) || !from || !isValidEmail_(from)) {
+    throw new Error("Configure NEWSLETTER_OPERATOR_EMAIL and NEWSLETTER_FROM_EMAIL in Script Properties.");
   }
-  const from = "NardisDCx@famdesc.com";
+  if (Session.getEffectiveUser().getEmail().toLowerCase() !== operator) {
+    throw new Error("Run this campaign from the configured newsletter operator account.");
+  }
   if (!GmailApp.getAliases().some((alias) => alias.toLowerCase() === from.toLowerCase())) {
     throw new Error("Configure and verify " + from + " as a send-as alias on this Apps Script account first.");
   }
