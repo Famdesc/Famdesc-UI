@@ -408,6 +408,9 @@ function prepareFamilyPilotNewsletter() {
 
 /** Manual campaign send. Never install this function as a trigger. */
 function sendPreparedFamilyNewsletter() {
+  if (Session.getEffectiveUser().getEmail().toLowerCase() !== "nardis9501@gmail.com") {
+    throw new Error("Run this campaign from nardis9501@gmail.com, the account that owns the Famdesc send-as alias.");
+  }
   const from = "NardisDCx@famdesc.com";
   if (!GmailApp.getAliases().some((alias) => alias.toLowerCase() === from.toLowerCase())) {
     throw new Error("Configure and verify " + from + " as a send-as alias on this Apps Script account first.");
