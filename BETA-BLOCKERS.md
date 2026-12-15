@@ -4,12 +4,12 @@ Updated: 2026-12-15. Target: 2026-12-25. Status is based on [AUDIT.md](AUDIT.md)
 
 | Priority | Work item | Dependency / completion evidence | Status |
 | --- | --- | --- | --- |
-| P0 | Classify and remediate active-repository dependency alerts, especially Famdesc-UI's two reported critical alerts | Classify build-time applicability; upgrade without forced breaking changes; build and regression checks | Open |
-| P0 | Determine whether legacy backend has live deployment, routes or secrets; revoke and archive only after proving independence | Cloudflare/Vercel/domain inventory and secret review | Open |
-| P0 | Complete cross-family authorization matrix for tree IDs, people, memories, photos, profiles, chat and mutations | Independent fictitious accounts; denied reads and writes; isolated test suite | Partially verified |
+| P0 | Classify and remediate active-repository dependency alerts, especially Famdesc-UI's two reported critical alerts | `cross-spawn` patched in `48f582d`; Astro 4.13.2 AVIF build risk and migration remain; API/app toolchain upgrade waits for Node >=22.19 and reliable npm fetch | Partially verified |
+| P0 | Determine whether legacy backend has live deployment, routes or secrets; revoke and archive only after proving independence | 15 historical GitHub deployments; homepage and historical root return 404; Vercel project, non-root routes and secrets remain unverified | Open |
+| P0 | Complete cross-family authorization matrix for tree IDs, people, memories, photos, profiles, chat and mutations | Direct-ID regression at API `87b534c` covers relationships, profiles, memories, images, chat and invitations; real R2, direct attachments and races remain | Partially verified |
 | P0 | Verify beta invitation capacity and Access synchronization under concurrency, expiry, revocation and inactive accounts | Suspended-invitee regression passes and fix deployed to staging; simulated concurrency plus real policy/cron logs, retry and drift handling remain | Partially verified |
-| P0 | Verify logout and account-switch private-data cleanup | Shared-device tests including offline drafts, failed logout and expired session | Open |
-| P0 | Correct and verify localized `canonical` / `hreflang`, sitemap and robots | Built en/es/fr home/about pairs pass locally; live crawl, dynamic routes and Search Console recrawl pending | In progress |
+| P0 | Verify logout and account-switch private-data cleanup | Account-scoped cleanup implemented in app `7cf731d`, 43 tests pass, staging deployed; browser IndexedDB and failed logout checks remain | Partially verified |
+| P0 | Correct and verify localized `canonical` / `hreflang`, sitemap and robots | Public home and Spanish home returned 200 with reciprocal canonical/hreflang; robots and sitemap returned 200; dynamic routes and Search Console recrawl remain | Partially verified |
 | P0 | Finish three-family pilot and essential journey checklist | Real participants using separate trees; consented test records; pass/fail log | Open |
 | P0 | Establish backup/restore and release gates | D1/R2 restore drill, CI, deploy version record and rollback procedure | Open |
 | P1 | Controlled 10/25/50-user load runs | Isolated non-email test environment, budget cap, p50/p95/errors/cost results | Not started |

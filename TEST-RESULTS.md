@@ -4,20 +4,35 @@ Updated: 2026-12-15. A passing unit/integration test does not imply a complete p
 
 | Area | Environment and command / evidence | Result | Limit |
 | --- | --- | --- | --- |
-| Cross-family access | Local famdesc-api, `npx vitest run test/family-pilot-isolation.flow.spec.ts` | PASS: 1 file, 1 test | Two fictitious families and selected tree/people/memory/chat operations only. No live Cloudflare policy or R2 cross-family test. |
-| API regression | famdesc-api, `npm test` on 2026-12-15 at `54a7330` | PASS: 44 files, 199 tests | Does not prove production deployment or all P0 acceptance criteria. |
+| Cross-family access | Local famdesc-api, `npx vitest run test/family-pilot-isolation.flow.spec.ts` | PASS: 1 file, 2 tests after `87b534c` | Direct-ID checks now cover relations, profiles, memory/image, chat photo and invitations; real R2 and concurrent writes not tested. |
+| API regression | famdesc-api, `npm test` on 2026-12-15 at `87b534c` | PASS: 44 files, 200 tests after `87b534c` | Does not prove production deployment or all P0 acceptance criteria. |
 | Access synchronization | `npx vitest run test/beta-invitations.flow.spec.ts`, 2026-12-15; staging deploy `45c9d64a-c7b7-4dda-a98d-eaf1f5edc4c5` | PASS: 3 tests; suspended invitee excluded from policy payload | Real policy, cron and Access edge revocation not verified. |
-| App regression | famdesc-app, prior 2026-12-12 run `npm test` | PASS: 8 files, 8 tests | No browser end-to-end or mobile network test. |
-| Dependency audit: UI | `npm audit --json`, 2026-12-12 | FAIL: second response 2 critical, 26 high, 18 moderate, 3 low; first response 2 critical, 30 high, 36 moderate, 2 low | Registry responses differed. Re-run and save full report before remediation. `npm audit --omit=dev` timed out. |
-| Dependency audit: API | `npm audit --json`, 2026-12-12 | FAIL: 4 high, 0 critical | Report indicates Wrangler/Miniflare/test tooling; production exposure not yet classified. |
-| Dependency audit: app | `npm audit --json`, 2026-12-12 | FAIL: 3 high, 0 critical | Report indicates Wrangler/Miniflare/ws tooling; production exposure not yet classified. |
-| Dependency audit: legacy | `npm audit --json` on legacy `package-lock.json`, 2026-12-12 | FAIL: 4 critical, 22 high, 46 moderate, 7 low | Dependabot alerts concern a separate `yarn.lock`; Yarn audit was blocked by registry DNS failure. Deployment status unknown. |
+| App regression | famdesc-app, `npm test`, `npm run typecheck`, `npm run build:staging` at `7cf731d` | PASS: 43 tests, types and staging build; deployed to staging at `b837dfca.famdesc-app-staging.pages.dev` | IndexedDB cleanup and account switch in a real browser remain unverified. |
+| Dependency audit: UI | `npm audit --json` and `npm ls cross-spawn`, 2026-12-15 at `48f582d` | FAIL: 1 critical (Astro), 26 high, 18 moderate, 3 low; `cross-spawn@7.1.1` confirmed in both dependency paths | Astro build input/preview exposure and major upgrade remain open. |
+| Dependency audit: API | `npm audit --json`, 2026-12-15 | FAIL: 4 high, 0 critical | Wrangler/Miniflare/ws only in developer and test dependency path; no active source import. Upgrade attempt timed out; proposed Miniflare requires Node >=22.19, host is 22.18. |
+| Dependency audit: app | `npm audit --json`, 2026-12-15 | FAIL: 3 high, 0 critical | Wrangler/Miniflare/ws only in developer tool path; no active source import. |
+| Dependency audit: legacy | `npm audit --json` on legacy `package-lock.json`, 2026-12-12 | FAIL: 4 critical, 22 high, 46 moderate, 7 low | Dependabot alerts concern a separate `yarn.lock`; Yarn audit was blocked by registry DNS failure. Historical GitHub deployment exists; current Vercel project state and non-root routes unknown. |
 | Legacy Dependabot | GitHub API, 2026-12-12 | 29 open, 22 high, 0 critical in `yarn.lock` | Does not show whether legacy code is deployed. |
-| Localized SEO | `node --experimental-strip-types --test tests/seo-alternates.test.mjs`; `npm run build`; parsed generated en/es/fr home and about HTML; generated `robots.txt` | PASS locally: reciprocal static-page alternates and matching canonical URLs; unpaired hiring page emits no alternates; public robots allows crawling | Live deployment, dynamic route translations, staging nonindexing and Search Console recrawl remain unverified. |
-| Live site | [famdesc.com](https://famdesc.com/) via web fetch | Reachable | Crawled page may lag current deploy; no complete SEO validation. |
+| Localized SEO | `node --experimental-strip-types --test tests/seo-alternates.test.mjs`; `npm run build`; parsed generated en/es/fr home and about HTML; generated `robots.txt` | PASS locally: reciprocal static-page alternates and matching canonical URLs; unpaired hiring page emits no alternates; public robots allows crawling | Live home URLs and robots verified separately below; dynamic route translations and Search Console recrawl remain unverified. |
+| Live site | [famdesc.com](https://famdesc.com/) via web fetch | Reachable | Direct GET on 2026-12-15: public home, Spanish home, robots and sitemap returned 200; reciprocal home canonical/hreflang and permissive robots confirmed. Other URLs and Search Console recrawl remain unverified. |
+| Access edge revocation | Real policy and test account | BLOCKED: no policy mutation or test account used | Requires explicit approval for policy changes; manual test must use non-founder test account. |
+| Private staging gate | Anonymous GET `https://app-staging.famdesc.com/`, 2026-12-15 | PASS: 302 to Cloudflare Access login with private no-store response | Does not prove authenticated authorization or absence of indexing through alternate Pages URLs. |
 | Full registration / recovery / photo / chat journey | Three independent families in staging | NOT RUN in this audit | Prior informal user trials are useful feedback, not a recorded acceptance suite. |
 | Load / restore | k6 and backup drill | NOT RUN | No latency, error-rate or recovery claim can be made. |
 
 ## Next result records
 
 For each run, append the date, commit/deployed version, environment, fictitious accounts, exact steps, pass/fail, logs without secrets, and cleanup. Track mobile device/browser and network conditions separately.
+
+## Manual Cloudflare Access revocation protocol (blocked)
+
+This run requires explicit approval before changing a real policy. Use a disposable **non-founder** account and a reversible staging policy entry; do not change the main administrative policy. Record UTC timestamps and redact emails, JWTs and cookies from screenshots/logs.
+
+1. In Zero Trust → Access → Applications → **Famdesc App Staging**, record the application ID, current policy IDs and allowed test address. Confirm the test address can open the app and its own tree only.
+2. In the Famdesc admin flow, suspend that test account. Record the account ID and time.
+3. Run the documented staging Access sync or wait for its 15-minute cron. In Cloudflare Access policy **Famdesc MVP Testers**, confirm the test address has been removed; record policy revision and sync logs or failure.
+4. In a fresh private browser session, confirm Access rejects the address. In the already-open session, test whether Access and the API deny access immediately or only after the existing Access token expires. Record the observed delay; do not infer immediate revocation from a policy edit.
+5. Repeat with a disposable pending invitation that expires or is revoked, then with a test account deletion. Check policy entries, registration and existing session behavior separately.
+6. Restore the test state only if approved. Force one controlled sync failure in an isolated test configuration to verify error logs, retry and alerting. Do not interrupt the live staging policy for other testers.
+
+Until these observations exist, the Access acceptance criterion remains BLOCKED.
