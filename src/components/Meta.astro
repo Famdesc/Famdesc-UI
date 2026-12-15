@@ -3,6 +3,7 @@ import { getImage } from "astro:assets";
 import { OG, SEO, SITE } from "@data/constants";
 import faviconSvgSrc from "@images/icon.svg";
 import faviconSrc from "@images/icon.png";
+import { seoAlternates } from "@utils/seoAlternates";
 
 // Default properties for the Meta component. These values are used if props are not provided.
 // 'meta' sets a default description meta tag to describe the page content.
@@ -22,41 +23,14 @@ const {
 } = Astro.props;
 
 // Define the metadata for your website and individual pages
-const URL = `${Astro.site}`; // Set the website URL in astro.config.mjs
 const author = SITE.author;
 const canonical = Astro.url.href;
-const basePath = Astro.url.pathname;
 const siteDomain = Astro.site?.hostname ?? SITE.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 const ogTitle = title;
 const ogDescription = meta;
 const socialImage = OG.image;
 
-const languages: { [key: string]: string } = {
-  en: "",
-  fr: "fr",
-  es: "es",
-};
-
-function createHref(lang: string, prefix: string, path: string): string {
-  const hasPrefix = path.startsWith(`/${prefix}/`);
-
-  const basePath = hasPrefix ? path : `/${prefix}${path}`;
-  const normalizedBasePath = basePath.replace(/\/\/+/g, "/");
-  return `${URL.slice(0, -1)}${normalizedBasePath}`;
-}
-
-const fullPath: string = Astro.url.pathname;
-
-const alternateLanguageLinks: string = Object.entries(languages)
-  .map(([lang, prefix]: [string, string]) => {
-    const basePath: string =
-      lang === "en" ? fullPath.replace(/^\/fr\//, "/") : fullPath;
-
-    const href: string = createHref(lang, prefix, basePath);
-
-    return `<link rel="alternate" hreflang="${lang}" href="${href}" />`;
-  })
-  .join("\n");
+const alternateLanguageLinks = seoAlternates(Astro.url.pathname, Astro.site?.href ?? SITE.url);
 
 // Generate and optimize the favicon images
 const faviconSvg = await getImage({
@@ -91,7 +65,7 @@ const appleTouchIcon = await getImage({
 />
 <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 <link rel="canonical" href={canonical} />
-<Fragment set:html={alternateLanguageLinks} />
+{alternateLanguageLinks.map(({ lang, href }) => <link rel="alternate" hreflang={lang} href={href} />)}
 
 <!-- Facebook Meta Tags -->
 <meta property="og:locale" content={Astro.url.pathname.startsWith('/es/') ? 'es_ES' : Astro.url.pathname.startsWith('/fr/') ? 'fr_FR' : 'en_US'} />
