@@ -8,6 +8,7 @@ Updated: 2026-12-15. A passing unit/integration test does not imply a complete p
 | API regression | famdesc-api, `npm test` on 2026-12-15 at `93c6e1e` | PASS: 44 files, 200 tests after `87b534c` | Does not prove production deployment or all P0 acceptance criteria. |
 | Access synchronization | `npx vitest run test/beta-invitations.flow.spec.ts`, 2026-12-15; staging deploy `45c9d64a-c7b7-4dda-a98d-eaf1f5edc4c5` | PASS: 3 tests; suspended invitee excluded from policy payload | Real policy, cron and Access edge revocation not verified. |
 | App regression | famdesc-app, `npm test`, `npm run typecheck`, `npm run build:staging` at `7cf731d` | PASS: 43 tests, types and staging build; deployed to staging at `b837dfca.famdesc-app-staging.pages.dev` | IndexedDB cleanup and account switch in a real browser remain unverified. |
+| Browser E2E foundation | famdesc-app `d86950d`, `npm run test:e2e`, Chrome local and mocked API, 2026-12-15 | PASS: 1 test, login A → logout → login B, previous drafts absent | No real Access, email, D1, R2 or multi-family journey. |
 | Dependency audit: UI | `npm audit --json` and `npm ls cross-spawn`, 2026-12-15 at `48f582d` | FAIL: 1 critical (Astro), 26 high, 18 moderate, 3 low; `cross-spawn@7.1.1` confirmed in both dependency paths | Astro build input/preview exposure and major upgrade remain open. |
 | Dependency audit: API | `npm audit --json`, 2026-12-15 | FAIL: 4 high, 0 critical | Wrangler/Miniflare/ws only in developer and test dependency path; no active source import. Upgrade attempt timed out; proposed Miniflare requires Node >=22.19, host is 22.18. |
 | Dependency audit: app | `npm audit --json`, 2026-12-15 | FAIL: 3 high, 0 critical | Wrangler/Miniflare/ws only in developer tool path; no active source import. |
@@ -19,7 +20,8 @@ Updated: 2026-12-15. A passing unit/integration test does not imply a complete p
 | Access edge revocation | Real policy and test account | BLOCKED: no policy mutation or test account used | Requires explicit approval for policy changes; manual test must use non-founder test account. |
 | Private staging gate | Anonymous GET `https://app-staging.famdesc.com/`, 2026-12-15 | PASS: 302 to Cloudflare Access login with private no-store response | Does not prove authenticated authorization or absence of indexing through alternate Pages URLs. |
 | Full registration / recovery / photo / chat journey | Three independent families in staging | NOT RUN in this audit | Prior informal user trials are useful feedback, not a recorded acceptance suite. |
-| Load / restore | k6 and backup drill | NOT RUN | No latency, error-rate or recovery claim can be made. |
+| Local D1 restore mechanics | Wrangler 4.155.0, two disposable local D1 databases in `/tmp`, export/import and count query, 2026-12-15 | PASS: one synthetic row restored exactly once | Full Famdesc schema, remote D1, R2 and rollback not tested. |
+| Load / complete restore | k6 and remote backup drill | NOT RUN | No latency, error-rate or recovery claim can be made. |
 
 ## Next result records
 

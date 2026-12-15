@@ -10,8 +10,8 @@ Updated: 2026-12-15. Target: 2026-12-25. Status is based on [AUDIT.md](AUDIT.md)
 | P0 | Verify beta invitation capacity and Access synchronization under concurrency, expiry, revocation and inactive accounts | Suspended-invitee regression passes and fix deployed to staging; simulated concurrency plus real policy/cron logs, retry and drift handling remain | Partially verified |
 | P0 | Verify logout and account-switch private-data cleanup | Account-scoped cleanup implemented in app `7cf731d`, 43 tests pass, staging deployed; browser IndexedDB and failed logout checks remain | Partially verified |
 | P0 | Correct and verify localized `canonical` / `hreflang`, sitemap and robots | Public home and Spanish home returned 200 with reciprocal canonical/hreflang; robots and sitemap returned 200; dynamic routes and Search Console recrawl remain | Partially verified |
-| P0 | Finish three-family pilot and essential journey checklist | Real participants using separate trees; consented test records; pass/fail log | Open |
-| P0 | Establish backup/restore and release gates | D1/R2 restore drill, CI, deploy version record and rollback procedure | Open |
+| P0 | Finish three-family pilot and essential journey checklist | One mocked browser account-transition test passes; complete local/staging journeys and three independent families still need results | Open |
+| P0 | Establish backup/restore and release gates | Synthetic local D1 export/import passed and runbook written; full schema, remote D1/R2, CI gate and rollback drill remain | Partially verified |
 | P1 | Controlled 10/25/50-user load runs | Isolated non-email test environment, budget cap, p50/p95/errors/cost results | Not started |
 | P1 | Validate recent chat and photo UX on mobile/slow network | Measured manual results for mentions, gestures, offline queues, account switch | Open |
 | P1 | Audit waitlist → invitation → activation, newsletter consent and unsubscribe | Fictitious records plus production flow checks without real bulk mail | Open |

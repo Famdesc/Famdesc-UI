@@ -10,7 +10,7 @@ This is an evidence log, not a certification. Source code and local tests establ
 | --- | --- | --- | --- |
 | Famdesc-UI | `48f582d` | Institutional website, waitlist and newsletter | No GitHub Actions workflow found locally. Public site at [famdesc.com](https://famdesc.com/) is reachable. |
 | famdesc-api | `93c6e1e` | Active Worker API | Staging Worker, D1, R2, Images, email and chat bindings are declared in `wrangler.jsonc`; production has only environment variables there. Cloudflare dashboard configuration and backups remain unverified. |
-| famdesc-app | `7cf731d` | Active React application | Staging deploy script exists; production readiness and deployed version are unverified. No GitHub Actions workflow found locally. |
+| famdesc-app | `d86950d` | Active React application | Staging deploy script exists; production readiness and deployed version are unverified. No GitHub Actions workflow found locally. |
 | famdesc-backend | local clone at `6d0eacb`, 15 commits behind origin | Legacy NestJS backend | Public repository is **not archived** (GitHub API, 2026-12-12). A `vercel.json` exists. Historical deployments exist; current Vercel deployment and secrets remain unverified. Do not change or archive until checked. Local legacy clone has pre-existing changes. |
 
 GitHub showed five open Famdesc-UI dependency PRs (#89–#93) and no open PRs in the API or app on 2026-12-15. The Astro PR targets 6.4.2, below the 7.2.8 fix for the AVIF advisory. Current Cloudflare dashboard state remains unverified.
@@ -27,8 +27,8 @@ GitHub showed five open Famdesc-UI dependency PRs (#89–#93) and no open PRs in
 | SEC-06 | P0 | App `7cf731d` clears previous-user drafts on confirmed session expiry, successful logout and account switch; network errors retain the same account's offline queue. | Unit coverage passes; test IndexedDB photos, failed logout and shared-browser transitions in a real browser. |
 | SEO-01 | P0 | Previous `Meta.astro` alternate construction yielded incorrect localized paths. The source has been corrected for confirmed static page pairs; generated en/es/fr home and about HTML now shows reciprocal URLs matching canonicals. | Public home and Spanish home returned 200 with reciprocal canonical/hreflang on 2026-12-15; Search Console recrawl and dynamic translation pairs remain pending. |
 | SEO-02 | P1 | Previous `robots.txt.ts` disallowed all but Googlebot and Yandex. The generated file now allows public crawling and points to the sitemap. | Public robots and sitemap returned 200 with expected contents; anonymous staging redirects to Access, but alternate deployment URLs remain unchecked. |
-| OPS-01 | P0 | No workflow files found in the three active repositories. No backup/restore runbook or verified alerting was found in this pass. | Establish deployment gates, backups and a restore drill before launch. Absence of files does not prove absence of dashboard automation. |
-| PILOT-01 | P0 | No Playwright or k6 suites found in active repositories. The existing isolation test covers a simulated two-family path. | Three independent real families, activation/task metrics, mobile and slow-network results remain unverified. |
+| OPS-01 | P0 | No workflow files found in the three active repositories. A recovery runbook now exists and a synthetic local D1 export/import drill passed; remote D1/R2 backup, full-schema restore and alerting remain unverified. | Establish deployment gates, backups and a restore drill before launch. Absence of files does not prove absence of dashboard automation. |
+| PILOT-01 | P0 | One Playwright browser test now covers mocked account transition at `d86950d`; no full-stack family journey or k6 suite exists. | Three independent real families, activation/task metrics, mobile and slow-network results remain unverified. |
 
 ## Pricing note
 
@@ -51,7 +51,7 @@ Five UI dependency PRs (#89–#93) were still open on 2026-12-15. None was merge
 
 Commit `87b534c` adds direct-ID cross-tree checks for relationships, member profiles and avatars, private memories and images, chat/photo URLs, and invitation read/revoke paths. It also checks a viewer cannot mutate relationships or manage invitations. The full API suite passed 200 tests, including both isolation tests. This does not yet cover a real R2 object, direct chat attachments, concurrent writes, or every invitation state.
 
-Commit `7cf731d` scopes pending chat drafts and navigation state to the authenticated account and removes the previous account's drafts after confirmed expiry, successful logout, or account switch. Network errors retain the same account's offline queue. The app passed 43 tests and a staging build; the change was deployed to staging. IndexedDB cleanup on a real shared browser and failed logout behavior still need manual/browser verification.
+Commit `7cf731d` scopes pending chat drafts and navigation state to the authenticated account and removes the previous account's drafts after confirmed expiry, successful logout, or account switch. Network errors retain the same account's offline queue. The app passed 43 tests and a staging build; the change was deployed to staging. Commit `d86950d` adds one Playwright/Chrome browser test for two fictitious accounts against a mocked gateway; it passed locally. IndexedDB photo cleanup, failed logout and real gateway behavior still need browser verification.
 
 Cloudflare Access policy mutation was deliberately not attempted. The logging change `93c6e1e` is not deployed and therefore no live logs are claimed. The available credentials do not expose a read-only policy inspection workflow in this audit, so actual removal of a suspended test account, prior Access session behavior, and cron retries remain **BLOCKED** pending an isolated test account and policy inspection. Do not use the founder account or administrator policy for this experiment.
 
@@ -66,6 +66,8 @@ Cloudflare Access policy mutation was deliberately not attempted. The logging ch
 | famdesc-api `87b534c` | `test/family-pilot-isolation.flow.spec.ts` | Add cross-tree direct-ID and viewer-role checks | 200 tests and typecheck pass | R2 and concurrent mutation matrix incomplete |
 | famdesc-app `7cf731d` | `src/main.tsx`, `src/private-session.ts`, `src/clear-private-drafts.ts`, `tests/private-session.test.mjs` | Clear previous account's drafts on confirmed session transitions | 43 tests, typecheck and staging build pass; staging deployed | Browser IndexedDB and failed logout checks open |
 | famdesc-api `93c6e1e` | `src/services/beta-access.service.ts`, `test/beta-invitations.flow.spec.ts` | Log sanitized Access sync failure stages | 200 tests and typecheck pass | Not deployed; live cron/logs unverified |
+| famdesc-app `d86950d` | `playwright.config.ts`, `e2e/account-session.spec.ts`, `.gitignore`, package files | Add browser test of account transitions with mocked gateway | `npm run test:e2e`: 1 passed; 43 unit tests and typecheck pass | Full-stack flows still open |
+| Famdesc-UI documentation (pending commit) | `RECOVERY-RUNBOOK.md` | Define backup, isolated restore, release record and rollback steps | Synthetic local D1 export/import returned one expected row | Remote D1, R2 and full schema not drilled |
 
 ## Evidence policy
 
