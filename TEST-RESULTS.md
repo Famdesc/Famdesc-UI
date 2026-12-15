@@ -1,11 +1,12 @@
 # Famdesc MVP test results
 
-Updated: 2026-12-12. A passing unit/integration test does not imply a complete production journey.
+Updated: 2026-12-15. A passing unit/integration test does not imply a complete production journey.
 
 | Area | Environment and command / evidence | Result | Limit |
 | --- | --- | --- | --- |
 | Cross-family access | Local famdesc-api, `npx vitest run test/family-pilot-isolation.flow.spec.ts` | PASS: 1 file, 1 test | Two fictitious families and selected tree/people/memory/chat operations only. No live Cloudflare policy or R2 cross-family test. |
-| API regression | famdesc-api, prior 2026-12-12 run `npm test` | PASS: 44 files, 198 tests | Does not prove production deployment or all P0 acceptance criteria. |
+| API regression | famdesc-api, `npm test` on 2026-12-15 at `54a7330` | PASS: 44 files, 199 tests | Does not prove production deployment or all P0 acceptance criteria. |
+| Access synchronization | `npx vitest run test/beta-invitations.flow.spec.ts`, 2026-12-15; staging deploy `45c9d64a-c7b7-4dda-a98d-eaf1f5edc4c5` | PASS: 3 tests; suspended invitee excluded from policy payload | Real policy, cron and Access edge revocation not verified. |
 | App regression | famdesc-app, prior 2026-12-12 run `npm test` | PASS: 8 files, 8 tests | No browser end-to-end or mobile network test. |
 | Dependency audit: UI | `npm audit --json`, 2026-12-12 | FAIL: second response 2 critical, 26 high, 18 moderate, 3 low; first response 2 critical, 30 high, 36 moderate, 2 low | Registry responses differed. Re-run and save full report before remediation. `npm audit --omit=dev` timed out. |
 | Dependency audit: API | `npm audit --json`, 2026-12-12 | FAIL: 4 high, 0 critical | Report indicates Wrangler/Miniflare/test tooling; production exposure not yet classified. |

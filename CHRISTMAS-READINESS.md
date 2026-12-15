@@ -1,16 +1,16 @@
 # Christmas 2026 closed beta readiness
 
-Assessment date: 2026-12-12. Intended beta date: 2026-12-25. **Current decision: NO-GO for a wider closed beta.** This is a provisional gate, not a prediction about 2026-12-25.
+Assessment date: 2026-12-15. Intended beta date: 2026-12-25. **Current decision: NO-GO for a wider closed beta.** This is a provisional gate, not a prediction about 2026-12-25.
 
 | Minimum launch criterion | Current evidence | Gate |
 | --- | --- | --- |
-| No known exploitable critical issue in enabled flows | Two critical dependency alerts reported for Famdesc-UI; runtime exposure not yet classified | Open |
+| No known exploitable critical issue in enabled flows | Two critical UI alerts are conditional on untrusted AVIF build input or Windows batch execution; CI/build exposure remains to verify | Open |
 | No known cross-family data leak | One fictitious two-family isolation flow passes; endpoint/photo matrix incomplete | Open |
 | Registration, invites, revocation and recovery work end to end | Components and selected informal trials exist; full recorded journey and Access revocation test missing | Open |
 | Three independent families complete core tasks | Not measured | Open |
 | Activation ≥80% and essential-task completion ≥90% | No real participant denominator or results | Open |
 | Load test without blocking degradation | Not run | Open |
-| Revocation, recovery, support and restore mechanisms | Implementation exists in parts; operational drill missing | Open |
+| Revocation, recovery, support and restore mechanisms | Suspended invitee Access sync fix deployed to staging; real revocation and operational drill missing | Open |
 | Public SEO and private staging separation | Localized static alternates and public robots corrected and verified in generated output; live deployment and staging indexing response unverified | Open |
 
 ## Decision checkpoints
