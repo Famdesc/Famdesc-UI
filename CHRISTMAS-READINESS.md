@@ -6,7 +6,7 @@ Assessment date: 2026-12-15. Intended beta date: 2026-12-25. **Current decision:
 | --- | --- | --- |
 | No known exploitable critical issue in enabled flows | `cross-spawn` critical patched; one Astro AVIF build-time critical remains, with preview/CI input exposure unverified | Open |
 | No known cross-family data leak | Two fictitious cross-family tests pass, including direct IDs; real R2, direct attachments and races remain untested | Open |
-| Registration, invites, revocation and recovery work end to end | One mocked browser account-transition test passes; temporary real Access rule removal and restoration confirmed by API, but no PIN arrived in either browser attempt; full invitation and login journey remain | Open |
+| Registration, invites, revocation and recovery work end to end | One mocked browser account-transition test passes; temporary real Access rule removal and restoration confirmed by API, and a later PIN arrived after restoration; full invitation and login journey remain | Open |
 | Three independent families complete core tasks | Not measured | Open |
 | Activation ≥80% and essential-task completion ≥90% | No real participant denominator or results | Open |
 | Load test without blocking degradation | Not run | Open |
