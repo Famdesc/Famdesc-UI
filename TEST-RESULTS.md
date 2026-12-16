@@ -17,7 +17,7 @@ Updated: 2026-12-15. A passing unit/integration test does not imply a complete p
 | Localized SEO | `node --experimental-strip-types --test tests/seo-alternates.test.mjs`; `npm run build`; parsed generated en/es/fr home and about HTML; generated `robots.txt` | PASS locally: reciprocal static-page alternates and matching canonical URLs; unpaired hiring page emits no alternates; public robots allows crawling | Live home URLs and robots verified separately below; dynamic route translations and Search Console recrawl remain unverified. |
 | Live site | [famdesc.com](https://famdesc.com/) via web fetch | Reachable | Direct GET on 2026-12-15: public home, Spanish home, robots and sitemap returned 200; reciprocal home canonical/hreflang and permissive robots confirmed. Other URLs and Search Console recrawl remain unverified. |
 | Access sync failure logging | Targeted 3-test suite and full 200-test API suite at `93c6e1e` | PASS: failed policy GET emits stage and HTTP status without token | Code not deployed; real cron and alert destination unverified. |
-| Access edge revocation | Real policy and test account | BLOCKED: no policy mutation or test account used | Requires explicit approval for policy changes; manual test must use non-founder test account. |
+| Access edge revocation | Real `Famdesc App Staging` policy, Leidis account, fresh private browser, 2026-12-15 | PARTIAL PASS: temporarily removed her address from `Famdesc MVP Testers`; Cloudflare returned success and a read-back showed five remaining entries. The OTP screen accepted her address but no PIN arrived. Restored her address; Cloudflare returned success with six entries. | Cloudflare documents that denied addresses see the apparent PIN screen without receiving mail. This supports policy denial, but a successful restored login, active-session behavior, API revocation and automated beta-sync remain unverified. |
 | Private staging gate | Anonymous GET `https://app-staging.famdesc.com/`, 2026-12-15 | PASS: 302 to Cloudflare Access login with private no-store response | Does not prove authenticated authorization or absence of indexing through alternate Pages URLs. |
 | Full registration / recovery / photo / chat journey | Three independent families in staging | NOT RUN in this audit | Prior informal user trials are useful feedback, not a recorded acceptance suite. |
 | Local D1 restore mechanics | Wrangler 4.155.0, two disposable local D1 databases in `/tmp`, export/import and count query, 2026-12-15 | PASS: one synthetic row restored exactly once | Full Famdesc schema, remote D1, R2 and rollback not tested. |
@@ -27,9 +27,9 @@ Updated: 2026-12-15. A passing unit/integration test does not imply a complete p
 
 For each run, append the date, commit/deployed version, environment, fictitious accounts, exact steps, pass/fail, logs without secrets, and cleanup. Track mobile device/browser and network conditions separately.
 
-## Manual Cloudflare Access revocation protocol (blocked)
+## Manual Cloudflare Access revocation protocol (partially exercised)
 
-This run requires explicit approval before changing a real policy. Use a disposable **non-founder** account and a reversible staging policy entry; do not change the main administrative policy. Record UTC timestamps and redact emails, JWTs and cookies from screenshots/logs.
+The owner authorized real policy changes and a temporary test with Leidis on 2026-12-15. Her address was removed only from `Famdesc MVP Testers` and restored after the fresh-session check. No account was suspended and no active-session or API check was performed. Future runs should use a disposable **non-founder** account and a reversible staging policy entry. Record UTC timestamps and redact emails, JWTs and cookies from screenshots/logs.
 
 1. In Zero Trust → Access → Applications → **Famdesc App Staging**, record the application ID, current policy IDs and allowed test address. Confirm the test address can open the app and its own tree only.
 2. In the Famdesc admin flow, suspend that test account. Record the account ID and time.
@@ -38,4 +38,4 @@ This run requires explicit approval before changing a real policy. Use a disposa
 5. Repeat with a disposable pending invitation that expires or is revoked, then with a test account deletion. Check policy entries, registration and existing session behavior separately.
 6. Restore the test state only if approved. Force one controlled sync failure in an isolated test configuration to verify error logs, retry and alerting. Do not interrupt the live staging policy for other testers.
 
-Until these observations exist, the Access acceptance criterion remains BLOCKED.
+Until the restored login and remaining observations exist, the full Access acceptance criterion remains open.
