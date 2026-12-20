@@ -4,6 +4,14 @@ import { OG, SEO, SITE } from "@data/constants";
 import faviconSvgSrc from "@images/icon.svg";
 import faviconSrc from "@images/icon.png";
 import { seoAlternates } from "@utils/seoAlternates";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  title?: string;
+  meta?: string;
+  structuredData?: object;
+  socialImage?: ImageMetadata;
+}
 
 // Default properties for the Meta component. These values are used if props are not provided.
 // 'meta' sets a default description meta tag to describe the page content.
@@ -20,6 +28,7 @@ const {
   title = OG.title,
   meta = defaultProps.meta,
   structuredData = defaultProps.structuredData,
+  socialImage: pageImage,
 } = Astro.props;
 
 // Define the metadata for your website and individual pages
@@ -28,7 +37,10 @@ const canonical = Astro.url.href;
 const siteDomain = Astro.site?.hostname ?? SITE.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 const ogTitle = title;
 const ogDescription = meta;
-const socialImage = OG.image;
+const socialAsset = pageImage ? await getImage({ src: pageImage, format: "jpeg", width: 1200, height: 800 }) : null;
+const socialImage = socialAsset ? new URL(socialAsset.src, Astro.site?.href ?? SITE.url).href : OG.image;
+const socialWidth = socialAsset?.attributes.width ?? 1536;
+const socialHeight = socialAsset?.attributes.height ?? 1024;
 
 const alternateLanguageLinks = seoAlternates(Astro.url.pathname, Astro.site?.href ?? SITE.url);
 
@@ -75,8 +87,8 @@ const appleTouchIcon = await getImage({
 <meta property="og:site_name" content={SITE.title} />
 <meta property="og:description" content={ogDescription} />
 <meta property="og:image" content={socialImage} />
-<meta content="1536" property="og:image:width" />
-<meta content="1024" property="og:image:height" />
+<meta content={socialWidth} property="og:image:width" />
+<meta content={socialHeight} property="og:image:height" />
 <meta content="image/jpeg" property="og:image:type" />
 
 <!-- Twitter Meta Tags -->
