@@ -6,7 +6,7 @@ role: "Fondateur de Famdesc"
 authorImage: "@/images/blog/nardis.avif"
 authorImageAlt: "Portrait de Nardis Del Campo Soler"
 pubDate: 2026-12-20
-cardImage: "@/images/hero-image-light.avif"
+cardImage: "@/images/blog/famdesc-family-story.avif"
 cardImageAlt: "Famdesc Family, une histoire familiale partagée"
 readTime: 3
 tags: ["Famdesc", "Bêta familiale", "Arbre généalogique"]

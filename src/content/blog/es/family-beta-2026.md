@@ -6,7 +6,7 @@ role: "Founder, Famdesc"
 authorImage: "@/images/blog/nardis.avif"
 authorImageAlt: "Retrato de Nardis Del Campo Soler"
 pubDate: 2026-12-03
-cardImage: "@/images/hero-image-light.avif"
+cardImage: "@/images/blog/famdesc-family-beta.avif"
 cardImageAlt: "Plataforma familiar Famdesc en pruebas privadas"
 readTime: 2
 tags: ["Famdesc", "Family beta", "Development"]
