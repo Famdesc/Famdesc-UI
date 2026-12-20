@@ -412,8 +412,27 @@ function prepareFamilyPilotNewsletter() {
   });
 }
 
+/** Formal invitation linked to the December family beta update. */
+function prepareDecemberFamilyInvitation() {
+  return prepareNewsletterDrafts({
+    id: "family-progress-2026-12",
+    title: "Una invitación personal a Famdesc Family",
+    summary: "Te invito a conocer cómo estamos construyendo, junto a las primeras familias, un espacio para preservar recuerdos, explorar nuestros árboles y mantenernos cerca. Lee los avances y acompáñanos en esta beta privada.",
+    url: "https://famdesc.com/es/blog/es/famdesc-family-progress-december-2026/",
+  });
+}
+
 /** Manual campaign send. Never install this function as a trigger. */
 function sendPreparedFamilyNewsletter() {
+  return sendPreparedNewsletterCampaign_("family-pilot-guide-2026-12");
+}
+
+/** Run manually after reviewing the December invitation drafts. */
+function sendDecemberFamilyInvitation() {
+  return sendPreparedNewsletterCampaign_("family-progress-2026-12");
+}
+
+function sendPreparedNewsletterCampaign_(campaignId) {
   const operator = getProperty_("NEWSLETTER_OPERATOR_EMAIL", "").toLowerCase();
   const from = getProperty_("NEWSLETTER_FROM_EMAIL", "");
   if (!operator || !isValidEmail_(operator) || !from || !isValidEmail_(from)) {
@@ -436,7 +455,7 @@ function sendPreparedFamilyNewsletter() {
     let sent = 0;
     let skipped = 0;
     rows.forEach((row, index) => {
-      if (clean_(row[0]) !== "family-pilot-guide-2026-12" || clean_(row[6]) !== "draft") return;
+      if (clean_(row[0]) !== campaignId || clean_(row[6]) !== "draft") return;
       const email = clean_(row[1]).toLowerCase();
       if (!isNewsletterRecipientEligible_(email)) {
         sheet.getRange(index + 2, 7).setValue("skipped");
