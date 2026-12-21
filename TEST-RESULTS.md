@@ -1,6 +1,17 @@
 # Famdesc MVP test results
 
-Updated: 2026-12-15. A passing unit/integration test does not imply a complete production journey.
+Updated: 2026-12-21. A passing unit/integration test does not imply a complete production journey.
+
+## December 21 verification
+
+| Area | Evidence | Result and limit |
+| --- | --- | --- |
+| Staging D1 invitation email migration | `wrangler d1 migrations list famdesc-api-staging --remote --env staging`; read-only `SELECT name FROM d1_migrations WHERE name LIKE '0033%'` | `0033_beta_invitation_email.sql` is recorded in the remote staging database; no migration was applied during this check. This does not prove email delivery or API/App version compatibility. |
+| Staging App deployment | `wrangler pages deployment list --project-name famdesc-app-staging` | Latest listed Pages source was `018035e` from December 17. Onboarding commit `865d29f` is in `staging/tree-experience` and has not been deployed. |
+| Staging API deployment | `wrangler deployments list --env staging` | Latest listed Worker version was `c84db99d-a7fb-4401-b56f-8cec2dbbd870` from December 17. Wrangler's direct-upload record did not establish the corresponding Git SHA. |
+| Contextual onboarding | `npm run typecheck`, `npm test`, `npm run build:staging`, `npm run test:e2e` in `famdesc-app` | 48 unit tests and 21 browser tests passed locally. The new paths prefer a received tree invitation and guide an owner through adding and connecting a first relative. Browser tests use a mocked gateway; no staging family journey was claimed. |
+
+The December 20 Beta Status report predates these checks and still describes the App as 43 tests. The newsletter send was reported by the owner; this audit did not read the private delivery sheet or recipient mailboxes. The introductory interactive tour remains proposed, not implemented.
 
 | Area | Environment and command / evidence | Result | Limit |
 | --- | --- | --- | --- |
