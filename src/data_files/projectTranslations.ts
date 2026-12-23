@@ -17,6 +17,27 @@ export type PortfolioLocale = "en" | "fr";
 
 const translations: Record<PortfolioLocale, Record<string, LocalizedProject>> = {
   en: {
+    "famdesc-social": {
+      "type": "Family social network",
+      "eyebrow": "Closed beta",
+      "summary": "A family tree where generations share photos, stories and messages.",
+      "context": "A family photograph means more when someone remembers who was there and what happened that day. Families can save that story alongside the people in the tree.",
+      "challenge": "Separate family relationships from access rights and keep conversations going on unreliable connections.",
+      "solution": "Cloudflare Pages serves the React app. Workers check permissions and store relationships in D1. R2 holds private photos, Cloudflare Images sizes them and Durable Objects coordinate family chat.",
+      "result": "The beta is invitation only. Use your invited email address and the Cloudflare Access PIN.",
+      "features": [
+        "Visual tree and searchable list",
+        "Profile links confirmed by members",
+        "Photo memories and captions",
+        "Private and family chats with queued sending",
+        "Email invitations and viewer or editor roles"
+      ],
+      "participation": [
+        "Product and mobile design",
+        "Family data model and permissions",
+        "Infrastructure, automation and isolation tests"
+      ]
+    },
     serenity: {
       type: "Bilingual web platform",
       eyebrow: "Professional services",
@@ -45,13 +66,34 @@ const translations: Record<PortfolioLocale, Record<string, LocalizedProject>> = 
       summary: "The corporate platform connecting Famdesc products, content, and digital solutions.",
       context: "Famdesc is a people-centered technology company with its own products and a long-term vision for family technology.",
       challenge: "Multiple lines of work needed one coherent, multilingual, fast experience, protected forms, and a backend foundation able to support the company's evolution.",
-      solution: "We built a modular platform for corporate pages, content, products, and localized experiences. Forms use client- and server-side validation plus Cloudflare Turnstile. A separate NestJS REST API foundation adds authentication and PostgreSQL persistence for future platform stages; it is not yet connected to the public site.",
+      solution: "We built a modular platform for corporate pages, content, products, and localized experiences. Forms use client- and server-side validation plus Cloudflare Turnstile. Google Apps Script processes submissions.",
       result: "A production foundation that communicates the Famdesc vision, receives spam-protected inquiries, and can grow through backend services, new solutions, products, and case studies.",
-      features: ["Multilingual architecture", "Product and content publishing", "Cloudflare Turnstile-protected forms", "REST API and initial user management", "JWT access and refresh authentication", "PostgreSQL schema and migrations"],
-      participation: ["Product leadership and vision", "Platform architecture and development", "Brand and digital-experience design", "Forms and anti-bot protection", "Layered API design with ports and adapters", "Data modeling, migrations, and backend authentication", "Ongoing maintenance and evolution"],
+      features: ["Multilingual architecture", "Product and content publishing", "Cloudflare Turnstile-protected forms", "Beta waitlist"],
+      participation: ["Product leadership and vision", "Google Apps Script"],
     },
   },
   fr: {
+    "famdesc-social": {
+      "type": "Réseau social familial",
+      "eyebrow": "Bêta fermée",
+      "summary": "Un arbre où les générations partagent photos, souvenirs et messages.",
+      "context": "Une photo prend tout son sens quand un proche raconte qui était là et ce qui s’est passé. Famdesc relie cette histoire aux personnes de l’arbre.",
+      "challenge": "Distinguer les liens familiaux des droits d’accès et préserver les échanges quand la connexion est instable.",
+      "solution": "Cloudflare Pages héberge l’application React. Workers vérifie les droits et enregistre les liens dans D1. R2 conserve les photos privées, Cloudflare Images les redimensionne et Durable Objects coordonne la discussion familiale.",
+      "result": "Accès sur invitation avec l’adresse invitée et le code de Cloudflare Access.",
+      "features": [
+        "Arbre visuel et liste avec recherche",
+        "Association des profils après confirmation",
+        "Souvenirs avec photos et légendes",
+        "Messages privés et familiaux avec file d’attente",
+        "Invitations par courriel et droits de lecture ou de modification"
+      ],
+      "participation": [
+        "Conception du produit et de l’interface mobile",
+        "Modélisation des liens et des droits",
+        "Infrastructure, automatisation et tests d’isolation"
+      ]
+    },
     serenity: {
       type: "Plateforme web bilingue",
       eyebrow: "Services professionnels",
@@ -80,10 +122,10 @@ const translations: Record<PortfolioLocale, Record<string, LocalizedProject>> = 
       summary: "La plateforme institutionnelle qui relie les produits, contenus et solutions numériques de Famdesc.",
       context: "Famdesc est une entreprise technologique centrée sur l'humain, avec ses propres produits et une vision à long terme pour la technologie familiale.",
       challenge: "Il fallait réunir plusieurs activités dans une expérience cohérente, multilingue et rapide, protéger les formulaires et préparer un socle backend capable d'accompagner l'évolution de l'entreprise.",
-      solution: "Nous avons construit une plateforme modulaire pour les pages institutionnelles, les contenus, les produits et les versions localisées. Les formulaires combinent validation côté client et serveur avec Cloudflare Turnstile. Une API REST NestJS indépendante apporte authentification et persistance PostgreSQL pour les prochaines étapes, sans être encore connectée au site public.",
+      solution: "Nous avons construit une plateforme modulaire pour les pages institutionnelles, les contenus, les produits et les versions localisées. Les formulaires combinent validation côté client et serveur avec Cloudflare Turnstile. Google Apps Script traite les réponses.",
       result: "Un socle en production qui exprime la vision de Famdesc, reçoit des demandes protégées contre le spam et peut évoluer grâce au backend, à de nouvelles solutions et à de nouveaux produits.",
-      features: ["Architecture multilingue", "Publication de produits et de contenus", "Formulaires protégés par Cloudflare Turnstile", "API REST et gestion initiale des utilisateurs", "Authentification JWT avec renouvellement", "Schéma PostgreSQL et migrations"],
-      participation: ["Direction produit et définition de la vision", "Architecture et développement de la plateforme", "Identité et expérience numérique", "Formulaires et protection anti-robots", "API en couches avec ports et adaptateurs", "Modélisation, migrations et authentification backend", "Maintenance et évolution continues"],
+      features: ["Architecture multilingue", "Publication de produits et de contenus", "Formulaires protégés par Cloudflare Turnstile", "Liste d’attente"],
+      participation: ["Direction produit et définition de la vision", "Architecture et développement de la plateforme", "Identité et expérience numérique", "Formulaires et protection anti-robots", "Google Apps Script"],
     },
   },
 };
