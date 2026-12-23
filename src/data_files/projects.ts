@@ -18,6 +18,54 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    "slug": "famdesc-social",
+    "name": "Famdesc Social",
+    "productionUrl": "https://app-staging.famdesc.com/",
+    "accent": "salmon",
+    "cardTechnologies": [
+      "React",
+      "TypeScript",
+      "Cloudflare Workers",
+      "D1",
+      "R2"
+    ],
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Cloudflare Pages",
+      "Workers",
+      "D1",
+      "R2",
+      "Cloudflare Images",
+      "Durable Objects",
+      "WebSockets",
+      "Cloudflare Access",
+      "Email Sending",
+      "Vitest",
+      "Playwright"
+    ],
+    "type": "Red social familiar",
+    "eyebrow": "Beta cerrada",
+    "summary": "Un árbol familiar donde cada generación puede contar su historia con fotos, recuerdos y mensajes.",
+    "context": "Una foto familiar cobra sentido cuando alguien recuerda quién aparece y qué ocurrió aquel día. Famdesc permite guardar ese relato junto a las personas del árbol.",
+    "challenge": "Distinguir a quien figura en la genealogía de quien tiene acceso al árbol y mantener la conversación cuando falla la conexión.",
+    "solution": "Cloudflare Pages sirve la aplicación React. La API en Workers comprueba permisos y guarda relaciones en D1. R2 almacena fotos privadas y Cloudflare Images prepara distintos tamaños. Durable Objects coordina el chat del árbol.",
+    "result": "La beta funciona por invitación. Para probarla, usa el correo invitado y el PIN de Cloudflare Access.",
+    "features": [
+      "Árbol visual y lista con búsqueda",
+      "Vinculación de perfiles con confirmación",
+      "Recuerdos con fotos y descripciones",
+      "Mensajes privados y familiares con cola de envío",
+      "Invitaciones por correo y permisos de lectura o edición"
+    ],
+    "participation": [
+      "Diseño de producto y experiencia móvil",
+      "Modelo genealógico y control de acceso",
+      "Infraestructura, automatización y pruebas de aislamiento"
+    ]
+  },
+  {
     slug: "serenity",
     name: "Serenity by Eneida M. Ortega",
     type: "Plataforma web bilingüe",
@@ -102,51 +150,13 @@ export const projects: Project[] = [
       "La plataforma corporativa que conecta los productos, contenidos y soluciones digitales de Famdesc.",
     context:
       "Famdesc es una empresa tecnológica centrada en las personas, con productos propios y una visión de largo plazo alrededor de la tecnología familiar.",
-    challenge:
-      "Era necesario reunir varias líneas de trabajo en una experiencia coherente, multilingüe y rápida; proteger los formularios frente al spam y preparar una base backend capaz de acompañar la evolución de la empresa.",
-    solution:
-      "Construimos una plataforma modular con páginas corporativas, contenidos, productos y versiones localizadas. Los formularios incorporan validación en cliente y servidor, además de Cloudflare Turnstile contra bots. En un repositorio independiente desarrollamos la base de una API REST con NestJS, autenticación y persistencia PostgreSQL, todavía sin conectar al sitio público y preparada para futuras etapas de la plataforma.",
-    result:
-      "Una base digital en producción que comunica la visión de Famdesc, recibe contactos con protección contra spam y puede crecer progresivamente mediante su capa backend, nuevas soluciones, productos y casos de éxito.",
-    features: [
-      "Arquitectura multilingüe",
-      "Páginas de productos y contenidos",
-      "Formularios protegidos con Cloudflare Turnstile",
-      "API REST y gestión inicial de usuarios",
-      "Autenticación JWT con tokens de acceso y renovación",
-      "Persistencia PostgreSQL con esquema y migraciones",
-    ],
-    cardTechnologies: [
-      "Astro",
-      "NestJS",
-      "PostgreSQL",
-      "Prisma ORM",
-      "Cloudflare Turnstile",
-      "JWT y bcrypt",
-    ],
-    technologies: [
-      "Astro",
-      "TypeScript",
-      "Tailwind CSS",
-      "Cloudflare Turnstile",
-      "Google Apps Script",
-      "NestJS",
-      "PostgreSQL",
-      "Prisma ORM",
-      "JWT y bcrypt",
-      "CQRS",
-      "Docker",
-      "Jest y Supertest",
-    ],
-    participation: [
-      "Dirección del producto y definición de visión",
-      "Arquitectura y desarrollo de la plataforma",
-      "Diseño de la identidad y experiencia digital",
-      "Formularios y protección anti-bots contra el spam",
-      "Diseño de API y arquitectura por capas con puertos y adaptadores",
-      "Modelado de datos, migraciones y autenticación backend",
-      "Mantenimiento y evolución continua",
-    ],
+    challenge: "Presentar los productos y servicios en tres idiomas y proteger los formularios frente al spam.",
+    solution: "Creamos una web estática con Astro, un blog y formularios conectados a Google Apps Script y protegidos con Cloudflare Turnstile.",
+    result: "La web institucional permite conocer los proyectos, leer las novedades y solicitar acceso a la beta.",
+    features: ["Contenido multilingüe", "Blog y catálogo de productos", "Formularios protegidos", "Lista de espera"],
+    cardTechnologies: ["Astro", "TypeScript", "Tailwind CSS"],
+    technologies: ["Astro", "TypeScript", "Tailwind CSS", "Cloudflare Turnstile", "Google Apps Script"],
+    participation: ["Diseño y desarrollo", "Localización de contenidos", "Automatización de formularios"],
     productionUrl: "https://famdesc.com",
     accent: "amber",
     eyebrow: "Producto propio",
