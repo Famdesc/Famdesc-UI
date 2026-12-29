@@ -13,7 +13,7 @@ const footerLinks = [
     links: [
       { name: "Produits FSA", url: "/fr/products" },
       { name: "FSA Line One Pro", url: "/fr/products/fsa-line-one-pro" },
-      { name: "Famdesc Web", url: "/fr/services" },
+      { name: "Famdesc Software Services", url: "/fr/services" },
       { name: "Projets", url: "/fr/projects" },
     ],
   },
