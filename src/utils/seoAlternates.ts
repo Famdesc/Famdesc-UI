@@ -1,4 +1,4 @@
-type Language = "en" | "es" | "fr";
+type Language = "en" | "es" | "fr" | "de";
 
 // Only routes with a confirmed page in all three languages are listed here.
 const sharedRoutes = new Set([
@@ -14,7 +14,7 @@ const sharedRoutes = new Set([
 
 export function seoAlternates(pathname: string, site: string): Array<{ lang: Language | "x-default"; href: string }> {
   const normalized = pathname.replace(/\/$/u, "") || "/";
-  const neutral = normalized.replace(/^\/(?:es|fr)(?=\/|$)/u, "") || "/";
+  const neutral = normalized.replace(/^\/(?:es|fr|de)(?=\/|$)/u, "") || "/";
   if (!sharedRoutes.has(neutral)) return [];
 
   const route = neutral === "/" ? "/" : `${neutral}/`;
@@ -23,6 +23,7 @@ export function seoAlternates(pathname: string, site: string): Array<{ lang: Lan
     { lang: "en", href: href("") },
     { lang: "es", href: href("es") },
     { lang: "fr", href: href("fr") },
+    ...(neutral === "/services" ? [{ lang: "de" as const, href: href("de") }] : []),
     { lang: "x-default", href: href("") },
   ];
 }
