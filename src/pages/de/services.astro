@@ -1,0 +1,91 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import { SITE } from "@data/constants";
+
+const title = `Softwareentwicklung und IT-Dienstleistungen | ${SITE.title}`;
+const description = "Famdesc Software Services entwickelt Websites, individuelle Software, APIs und Cloud-Lösungen für Unternehmen, Start-ups und Agenturen.";
+const services = [
+  ["Webentwicklung", "Unternehmenswebsites, Landingpages, mehrsprachige Angebote und E-Commerce."],
+  ["Individuelle Software", "Webanwendungen, SaaS-Produkte und digitale Geschäftsprozesse."],
+  ["Softwarearchitektur und Backend", "Anforderungsanalyse, API-Entwicklung, Datenbanken und Authentifizierung."],
+  ["KI und Automatisierung", "Integration von KI-Diensten und Automatisierung wiederkehrender Aufgaben."],
+  ["Cloud und DevOps", "Bereitstellung, Infrastruktur, CI/CD und technische Betreuung."],
+  ["Zusammenarbeit mit Agenturen", "Projektbezogene Unterstützung, auch als White-Label-Partner, abhängig von Anforderungen und Verfügbarkeit."],
+];
+const steps = ["Anforderungen und Ziele klären", "Umfang, Budget und Architektur vereinbaren", "Entwickeln, testen und gemeinsam prüfen", "Bereitstellen, dokumentieren und betreuen"];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Famdesc Software Services",
+  url: `${SITE.url}/de/services`,
+  description,
+  areaServed: ["Germany", "Europe", "Worldwide"],
+  inLanguage: "de",
+  parentOrganization: { "@type": "Organization", name: "Famdesc", url: SITE.url },
+};
+---
+<MainLayout title={title} meta={description} lang="de" structuredData={structuredData}>
+  <section class="mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 lg:py-28">
+    <p class="text-sm font-semibold uppercase tracking-widest text-salmon-600 dark:text-salmon-400">Famdesc Software Services</p>
+    <h1 class="mt-5 text-balance text-4xl font-bold tracking-tight text-neutral-800 dark:text-neutral-100 sm:text-6xl">Softwareentwicklung für Ihr Unternehmen.</h1>
+    <p class="mx-auto mt-7 max-w-3xl text-lg leading-8 text-neutral-600 dark:text-neutral-300">{description} Wir begleiten Ihr Projekt von der Anforderungsanalyse bis zur Bereitstellung und technischen Betreuung.</p>
+    <div class="mt-9 flex flex-wrap justify-center gap-3">
+      <a href="mailto:contact@famdesc.com?subject=Softwareprojekt%20-%20Anfrage%20auf%20Deutsch" class="rounded-lg bg-salmon-500 px-6 py-3.5 font-semibold text-white hover:bg-salmon-600">Projekt anfragen</a>
+      <a href="/projects" hreflang="en" class="rounded-lg border border-neutral-300 px-6 py-3.5 font-semibold text-neutral-800 dark:border-neutral-600 dark:text-neutral-100">Referenzen (Englisch)</a>
+    </div>
+    <nav aria-label="Sprachversionen" class="mt-6 flex justify-center gap-4 text-sm text-blue-600 dark:text-blue-300">
+      <a href="/services" lang="en" hreflang="en">English</a>
+      <a href="/es/services" lang="es" hreflang="es">Español</a>
+      <a href="/fr/services" lang="fr" hreflang="fr">Français</a>
+    </nav>
+  </section>
+  <section class="mx-auto max-w-[85rem] px-4 py-14 sm:px-6 lg:py-20">
+    <h2 class="text-center text-3xl font-bold text-neutral-800 dark:text-neutral-100 sm:text-4xl">Unsere Leistungen</h2>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map(([name, detail]) => (
+        <article class="rounded-2xl border border-neutral-300 p-7 dark:border-neutral-700">
+          <h3 class="text-xl font-bold text-neutral-800 dark:text-neutral-100">{name}</h3>
+          <p class="mt-4 leading-7 text-neutral-600 dark:text-neutral-300">{detail}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="mx-auto max-w-[85rem] px-4 py-14 sm:px-6">
+    <h2 class="text-center text-3xl font-bold text-neutral-800 dark:text-neutral-100">So arbeiten wir</h2>
+    <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((step, index) => (
+        <li class="rounded-2xl border border-neutral-300 p-6 dark:border-neutral-700">
+          <span class="font-semibold text-salmon-600 dark:text-salmon-400">0{index + 1}</span>
+          <p class="mt-3 font-semibold text-neutral-800 dark:text-neutral-100">{step}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="mx-auto max-w-[85rem] px-4 py-14 sm:px-6">
+    <div class="rounded-3xl border border-neutral-300 p-8 dark:border-neutral-700 sm:p-12">
+      <h2 class="text-3xl font-bold text-neutral-800 dark:text-neutral-100">Persönliche Ansprechpartner</h2>
+      <p class="mt-5 leading-8 text-neutral-600 dark:text-neutral-300"><strong>Nardis Del Campo Soler, Gründer und CEO:</strong> Unternehmensstrategie, technische Projektleitung und Softwarearchitektur.</p>
+      <p class="mt-4 leading-8 text-neutral-600 dark:text-neutral-300"><strong>Daylis, CTO:</strong> unterstützt die deutschsprachige Kundenkommunikation und Projektkoordination.</p>
+      <p class="mt-4 leading-8 text-neutral-600 dark:text-neutral-300">Wir arbeiten mit einem international ausgerichteten Entwicklungsteam. Vertragsbedingungen, Leistungsumfang und Zahlungsmodalitäten werden individuell vereinbart.</p>
+    </div>
+  </section>
+  <section class="mx-auto max-w-[85rem] px-4 py-14 sm:px-6">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <article class="rounded-2xl border border-neutral-300 p-8 dark:border-neutral-700">
+        <h2 class="text-2xl font-bold text-neutral-800 dark:text-neutral-100">Für Agenturen und Unternehmen</h2>
+        <p class="mt-4 leading-7 text-neutral-600 dark:text-neutral-300">Wir unterstützen Sie bei vollständigen Projekten oder einzelnen Entwicklungsaufgaben. Verantwortlichkeiten und Liefergegenstände vereinbaren wir vor Projektbeginn.</p>
+        <a href="mailto:contact@famdesc.com?subject=Agenturpartnerschaft" class="mt-6 inline-flex font-semibold text-blue-600 dark:text-blue-300">Partnerschaft besprechen →</a>
+      </article>
+      <article class="rounded-2xl border border-neutral-300 p-8 dark:border-neutral-700">
+        <h2 class="text-2xl font-bold text-neutral-800 dark:text-neutral-100">Für freie Entwicklerinnen und Entwickler</h2>
+        <p class="mt-4 leading-7 text-neutral-600 dark:text-neutral-300">Senden Sie uns Ihre Spezialisierung, Referenzen und Verfügbarkeit für mögliche vergütete Projektzusammenarbeit. Ein Auftragsvolumen wird nicht garantiert.</p>
+        <a href="mailto:contact@famdesc.com?subject=Freelance%20Zusammenarbeit" class="mt-6 inline-flex font-semibold text-blue-600 dark:text-blue-300">Profil vorstellen →</a>
+      </article>
+    </div>
+  </section>
+  <section class="mx-auto max-w-4xl px-4 py-20 text-center">
+    <h2 class="text-3xl font-bold text-neutral-800 dark:text-neutral-100 sm:text-5xl">Sprechen wir über Ihr Projekt.</h2>
+    <p class="mt-5 text-lg text-neutral-600 dark:text-neutral-300">Beschreiben Sie Ihre Ziele, den gewünschten Funktionsumfang, den Zeitrahmen und Ihr Budget.</p>
+    <a href="mailto:contact@famdesc.com?subject=Softwareprojekt%20-%20Anfrage%20auf%20Deutsch" class="mt-8 inline-flex rounded-lg bg-salmon-500 px-6 py-3.5 font-semibold text-white hover:bg-salmon-600">Kontakt aufnehmen</a>
+  </section>
+</MainLayout>
