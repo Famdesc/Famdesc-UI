@@ -114,7 +114,7 @@ const copy =
         ],
         leadership: "Direction directe",
         leadershipTitle: "Une équipe dirigée avec responsabilité et vision",
-        bio: "Je suis Nardis Del Campo Soler, développeur logiciel et fondateur de Famdesc. Ma formation en sciences physiques et mon expérience des solutions numériques m'aident à aborder chaque projet avec analyse, stratégie et attention aux détails.",
+        bio: "Je suis Nardis Del Campo Soler, développeur logiciel, fondateur et CEO de Famdesc. Ma formation en sciences physiques et mon expérience des solutions numériques m'aident à aborder chaque projet avec analyse, stratégie et attention aux détails.",
         leadershipText:
           "Je dirige personnellement chaque projet Famdesc Software Services et accompagne l'équipe tout au long du processus. Vous savez qui porte le projet, comment il avance et pourquoi chaque décision est prise.",
         talk: "Parlons de votre projet",
@@ -123,7 +123,7 @@ const copy =
         finalText:
           "Présentez-nous votre activité, vos besoins techniques et votre budget. Nous définirons ensemble les livrables.",
         finalCta: "Demander une première évaluation",
-        founderAlt: "Nardis Del Campo Soler, fondateur et dirigeant de Famdesc",
+        founderAlt: "Nardis Del Campo Soler, fondateur et CEO de Famdesc",
       }
     : {
         pageTitle: `Software engineering services | ${SITE.title}`,
@@ -225,7 +225,7 @@ const copy =
         ],
         leadership: "Direct leadership",
         leadershipTitle: "A team led with accountability and vision",
-        bio: "I’m Nardis Del Campo Soler, a software developer and the founder of Famdesc. My background in physical sciences and experience building digital solutions help me approach every project with analysis, strategy, and attention to detail.",
+        bio: "I’m Nardis Del Campo Soler, a software developer, founder and CEO of Famdesc. My background in physical sciences and experience building digital solutions help me approach every project with analysis, strategy, and attention to detail.",
         leadershipText:
           "I lead every Famdesc Software Services project directly and guide the team throughout the process. You know who is accountable for the work, how it is progressing, and why each decision is made.",
         talk: "Let’s talk about your project",
@@ -234,7 +234,7 @@ const copy =
         finalText:
           "Tell us about your business, technical requirements and budget. We’ll help define the right solution and deliverables.",
         finalCta: "Request an initial consultation",
-        founderAlt: "Nardis Del Campo Soler, founder and leader of Famdesc",
+        founderAlt: "Nardis Del Campo Soler, founder and CEO of Famdesc",
       };
 
 const visibleTestimonials = import.meta.env.DEV
@@ -255,8 +255,8 @@ const structuredData = {
     name: "Nardis Del Campo Soler",
     jobTitle:
       locale === "fr"
-        ? "Fondateur et dirigeant de Famdesc"
-        : "Founder and leader of Famdesc",
+        ? "Fondateur et CEO de Famdesc"
+        : "Founder and CEO of Famdesc",
   },
   parentOrganization: {
     "@type": "Organization",
@@ -519,6 +519,11 @@ const structuredData = {
           {copy.bio}
         </p><p class="mt-4 leading-7 text-neutral-600 dark:text-neutral-400">
           {copy.leadershipText}
+        </p>
+        <p class="mt-4 leading-7 text-neutral-600 dark:text-neutral-400">
+          {locale === "fr"
+            ? "Daylis, CTO de Famdesc, accompagne également les relations commerciales et la coordination des projets pour le marché germanophone."
+            : "Daylis, CTO of Famdesc, also supports business relationships and project coordination for the German-speaking market."}
         </p><a
           href={`${prefix}/contact`}
           class="mt-8 inline-flex font-semibold text-blue-500 dark:text-blue-300"
