@@ -47,7 +47,7 @@ const relatedPosts: CollectionEntry<"blog">[] = blogPosts.filter(
 const pageTitle: string = `${post.data.title} | ${SITE.title}`;
 ---
 
-<MainLayout title={pageTitle} meta={post.data.description} socialImage={post.data.cardImage}>
+<MainLayout lang="es" title={pageTitle} meta={post.data.description} socialImage={post.data.cardImage}>
   <section class="mx-auto max-w-3xl px-4 pb-12 pt-6 sm:px-6 lg:px-8 lg:pt-10">
     <div class="max-w-2xl">
       <div class="mb-6 flex items-center justify-between">
@@ -120,6 +120,21 @@ const pageTitle: string = `${post.data.title} | ${SITE.title}`;
         {
           post.body && (
             <article class="prose prose-lg dark:prose-invert lg:prose-xl prose-code:bg-gray-100 prose-code:text-gray-800 prose-pre:bg-gray-100 prose-pre:text-gray-800 dark:prose-code:bg-gray-800 dark:prose-code:text-gray-200 dark:prose-pre:bg-gray-800 dark:prose-pre:text-gray-200">
+              {post.data.episode ? (
+                <div class="not-prose mb-8 rounded-2xl bg-orange-50 p-5 text-slate-900">
+                  <p class="mb-3 text-sm font-bold uppercase tracking-wider">Historias que nos unen</p>
+                  <p class="mb-3 font-bold">Escucha el relato completo</p>
+                  <audio class="w-full" controls preload="none" aria-label="Relato completo"
+                    src={`/media/historias/${post.data.episode}/historia.mp3`} />
+                  <p class="my-4 text-sm">Relato de ficción narrado con la voz sintética de Dayana.</p>
+                  <video class="mx-auto w-full max-w-xs rounded-xl" controls playsinline preload="none"
+                    width="360" height="640" aria-label="Video breve con subtítulos integrados"
+                    poster={`/media/historias/${post.data.episode}/portada.webp`}
+                    src={`/media/historias/${post.data.episode}/video.mp4`}>
+                    <track kind="captions" srclang="es" label="Español" src={`/media/historias/${post.data.episode}/video.vtt`} />
+                  </video>
+                </div>
+              ) : (
               <Image
                 class="w-full rounded-xl object-cover"
                 src={post.data.cardImage}
@@ -127,6 +142,7 @@ const pageTitle: string = `${post.data.title} | ${SITE.title}`;
                 draggable={false}
                 format={"avif"}
               />
+              )}
               <Content />
             </article>
           )

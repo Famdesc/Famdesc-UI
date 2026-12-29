@@ -65,6 +65,7 @@ const blogCollection = defineCollection({
   title: z.string(),
   description: z.string(),
   contents: z.array(z.string()),
+  episode: z.string().regex(/^[a-z0-9-]+$/).optional(),
   author: z.string(),
   role: z.string().optional(),
   authorImage: image(),
