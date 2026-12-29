@@ -454,6 +454,22 @@ const structuredData = {
     </div>
   </section>
 
+  <section class="mx-auto max-w-[85rem] px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <article class="rounded-2xl border border-neutral-300 p-8 dark:border-neutral-700">
+        <h2 class="text-2xl font-bold text-neutral-800 dark:text-neutral-100">{locale === "fr" ? "Pour les agences et entreprises" : "For agencies and businesses"}</h2>
+        <p class="mt-4 leading-7 text-neutral-600 dark:text-neutral-300">{locale === "fr" ? "Confiez-nous un projet ou un besoin de renfort technique. Nous définissons les responsabilités, les livrables et les conditions de collaboration avant de commencer." : "Bring us a project or a need for additional engineering capacity. We agree on responsibilities, deliverables and collaboration terms before work begins."}</p>
+        <a href={`${prefix}/contact`} class="mt-6 inline-flex font-semibold text-blue-600 dark:text-blue-300">{locale === "fr" ? "Discuter d’un partenariat" : "Discuss a partnership"} →</a>
+      </article>
+      <article class="rounded-2xl border border-neutral-300 p-8 dark:border-neutral-700">
+        <h2 class="text-2xl font-bold text-neutral-800 dark:text-neutral-100">{locale === "fr" ? "Pour les développeurs indépendants" : "For independent developers"}</h2>
+        <p class="mt-4 leading-7 text-neutral-600 dark:text-neutral-300">{locale === "fr" ? "Présentez votre spécialité, votre portfolio et vos disponibilités pour de futures collaborations rémunérées par projet. Aucun volume de travail n’est garanti." : "Share your specialization, portfolio and availability for future paid project-based collaborations. Work availability is not guaranteed."}</p>
+        <a href={`${prefix}/contact`} class="mt-6 inline-flex font-semibold text-blue-600 dark:text-blue-300">{locale === "fr" ? "Proposer votre collaboration" : "Introduce yourself"} →</a>
+      </article>
+    </div>
+    <p class="mt-6 text-sm text-neutral-600 dark:text-neutral-300"><a href="/de/services" lang="de" class="underline">Softwareentwicklung auf Deutsch</a></p>
+  </section>
+
   <ClientTestimonials
     testimonials={visibleTestimonials}
     title={locale === "fr" ? "L’expérience de nos clients" : "Our clients’ experience"}
