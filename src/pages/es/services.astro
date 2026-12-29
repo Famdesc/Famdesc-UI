@@ -12,15 +12,15 @@ const visibleTestimonials = import.meta.env.DEV
       (testimonial) => testimonial.status === "approved",
     );
 
-const pageTitle = `Servicios y soluciones digitales | ${SITE.title}`;
+const pageTitle = `Servicios de ingeniería de software | ${SITE.title}`;
 const pageDescription =
-  "Famdesc Web crea sitios web rápidos y soluciones digitales para pequeños negocios, con liderazgo directo y un proceso claro de principio a fin.";
+  "Famdesc Software Services desarrolla sitios web, aplicaciones a medida, APIs e infraestructura cloud para empresas y agencias.";
 
 const benefits = [
   "Sitios rápidos y adaptados a móviles",
-  "Diseño profesional alineado con tu negocio",
-  "Dominio, despliegue y SEO básico",
-  "Formularios e integraciones esenciales",
+  "Arquitectura, APIs y bases de datos",
+  "Infraestructura cloud, despliegue y seguridad",
+  "Integraciones de IA y automatización",
 ];
 
 const serviceOptions = [
@@ -47,7 +47,7 @@ const serviceOptions = [
     ],
   },
   {
-    title: "Desarrollo web a medida",
+    title: "Desarrollo de software a medida",
     description:
       "Funcionalidades e integraciones definidas alrededor de un problema concreto y de los objetivos reales del proyecto.",
     features: [
@@ -57,6 +57,9 @@ const serviceOptions = [
       "Acompañamiento técnico",
     ],
   },
+  { title: "Arquitectura y backend", description: "Diseño de sistemas, APIs, datos y autenticación.", features: ["Auditoría técnica", "APIs REST", "PostgreSQL", "Seguridad"] },
+  { title: "IA, automatización y cloud", description: "Integraciones de modelos de IA, automatización e infraestructura adaptada al proyecto.", features: ["Integraciones IA", "CI/CD", "Despliegue cloud", "Mantenimiento"] },
+  { title: "Colaboración con agencias y equipos", description: "Refuerzo de ingeniería por proyecto, incluso en marca blanca, según las competencias y disponibilidad.", features: ["Desarrolladores especializados", "Dirección técnica", "Revisión de código", "Entregables acordados"] },
 ];
 
 const process = [
@@ -91,13 +94,13 @@ const structuredData = {
   "@type": "ProfessionalService",
   "@id": `${SITE.url}/es/services`,
   url: `${SITE.url}/es/services`,
-  name: "Famdesc Web",
+  name: "Famdesc Software Services",
   description: pageDescription,
   areaServed: "Worldwide",
   founder: {
     "@type": "Person",
     name: "Nardis Del Campo Soler",
-    jobTitle: "Fundador y líder de Famdesc",
+    jobTitle: "Fundador y CEO de Famdesc",
   },
   parentOrganization: {
     "@type": "Organization",
@@ -131,22 +134,19 @@ const structuredData = {
       <h1
         class="text-balance text-4xl font-bold tracking-tight text-neutral-800 dark:text-neutral-100 sm:text-5xl lg:text-7xl"
       >
-        Sitios web rápidos, profesionales y preparados para convertir visitantes
-        en clientes.
+        Ingeniería de software al servicio de tu negocio.
       </h1>
       <p
         class="mx-auto mt-7 max-w-3xl text-pretty text-lg leading-8 text-neutral-600 dark:text-neutral-300 sm:text-xl"
       >
-        Ayudamos a emprendedores y pequeños negocios a construir su presencia
-        digital, desde la idea y el diseño hasta el dominio, el despliegue y el
-        acompañamiento técnico.
+        Acompañamos a empresas, startups y agencias desde el levantamiento de requisitos y la arquitectura hasta el desarrollo, el despliegue y el soporte técnico.
       </p>
       <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
         <a
           href="#famdesc-web"
           class="inline-flex items-center justify-center rounded-lg bg-salmon-500 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-salmon-600 focus:outline-none focus-visible:ring focus-visible:ring-salmon-300"
         >
-          Ver soluciones web
+          Explorar servicios
         </a>
         <a
           href="/es/contact"
@@ -175,20 +175,17 @@ const structuredData = {
           <p
             class="text-sm font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400"
           >
-            Famdesc Web
+            Famdesc Software Services
           </p>
           <h2
             class="mt-3 text-balance text-3xl font-bold text-neutral-800 dark:text-neutral-100 sm:text-5xl"
           >
-            Creamos sitios web rápidos.
+            Desde páginas web hasta software a medida.
           </h2>
           <p
             class="mt-6 max-w-2xl text-pretty text-lg leading-8 text-neutral-600 dark:text-neutral-300"
           >
-            En Famdesc Web ayudamos a transformar ideas y negocios en soluciones
-            digitales útiles. No nos limitamos a programar una página: nos
-            ocupamos de convertir una necesidad concreta en un sitio claro,
-            confiable y listo para funcionar en producción.
+            En Famdesc Software Services transformamos necesidades de negocio en soluciones digitales. Definimos los requisitos, diseñamos la arquitectura y construimos software con un alcance claro, criterios de calidad y posibilidades de evolución.
           </p>
 
           <ul class="mt-8 grid gap-4 sm:grid-cols-2">
@@ -276,7 +273,7 @@ const structuredData = {
       <h2
         class="mt-3 text-balance text-3xl font-bold text-neutral-800 dark:text-neutral-100 sm:text-4xl"
       >
-        Una solución web ajustada a la etapa de tu negocio
+        Servicios tecnológicos ajustados a tu negocio
       </h2>
       <p
         class="mt-5 text-pretty text-lg text-neutral-600 dark:text-neutral-400"
@@ -355,6 +352,22 @@ const structuredData = {
     </div>
   </section>
 
+  <section class="mx-auto max-w-[85rem] px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <article class="rounded-2xl border border-neutral-300 p-8 dark:border-neutral-700">
+        <h2 class="text-2xl font-bold text-neutral-800 dark:text-neutral-100">Para agencias y empresas</h2>
+        <p class="mt-4 leading-7 text-neutral-600 dark:text-neutral-300">Podemos asumir proyectos completos o reforzar tu equipo de ingeniería. Acordamos responsabilidades, entregables y condiciones antes de comenzar.</p>
+        <a href="/es/contact" class="mt-6 inline-flex font-semibold text-blue-600 dark:text-blue-300">Proponer una colaboración →</a>
+      </article>
+      <article class="rounded-2xl border border-neutral-300 p-8 dark:border-neutral-700">
+        <h2 class="text-2xl font-bold text-neutral-800 dark:text-neutral-100">Para desarrolladores independientes</h2>
+        <p class="mt-4 leading-7 text-neutral-600 dark:text-neutral-300">Comparte tu especialidad, portafolio y disponibilidad para futuras colaboraciones remuneradas por proyecto. No garantizamos un volumen de trabajo.</p>
+        <a href="/es/contact" class="mt-6 inline-flex font-semibold text-blue-600 dark:text-blue-300">Presentar mi perfil →</a>
+      </article>
+    </div>
+    <p class="mt-6 text-sm text-neutral-600 dark:text-neutral-300"><a href="/de/services" lang="de" class="underline">Softwareentwicklung auf Deutsch</a></p>
+  </section>
+
   <ClientTestimonials
     testimonials={visibleTestimonials}
     intro="Experiencias vinculadas a proyectos reales, desde la definición de la necesidad hasta la puesta en producción."
@@ -401,7 +414,7 @@ const structuredData = {
         <Image
           class="h-full w-full object-cover object-center"
           src={founder}
-          alt="Nardis Del Campo Soler, fundador y líder de Famdesc"
+          alt="Nardis Del Campo Soler, fundador y CEO de Famdesc"
         />
       </div>
       <div class="p-8 sm:p-12 lg:p-16">
@@ -418,16 +431,16 @@ const structuredData = {
         <p
           class="mt-6 text-pretty text-lg leading-8 text-neutral-600 dark:text-neutral-300"
         >
-          Soy Nardis Del Campo Soler, desarrollador de software y fundador de
+          Soy Nardis Del Campo Soler, desarrollador de software, fundador y CEO de
           Famdesc. Mi formación en Ciencias Físicas y mi experiencia
           construyendo soluciones digitales me permiten abordar cada proyecto
           con análisis, estrategia y atención al detalle.
         </p>
         <p class="mt-4 leading-7 text-neutral-600 dark:text-neutral-400">
-          Lidero directamente cada proyecto de Famdesc Web y acompaño al equipo
-          durante todo el proceso. Nuestra ventaja es el trato cercano: sabes
-          quién dirige el trabajo, cómo avanzamos y por qué tomamos cada
-          decisión.
+          Dirijo técnicamente los proyectos y coordino a los profesionales adecuados según las necesidades y disponibilidad. El cliente conoce quién dirige el trabajo, cómo avanzamos y por qué tomamos cada decisión.
+        </p>
+        <p class="mt-4 leading-7 text-neutral-600 dark:text-neutral-400">
+          Daylis, responsable de Desarrollo de Negocio y Operaciones en Alemania de Famdesc, facilita la atención a clientes germanoparlantes, las alianzas comerciales y la coordinación de proyectos.
         </p>
         <a
           href="/es/contact"
@@ -446,13 +459,12 @@ const structuredData = {
     <h2
       class="text-balance text-3xl font-bold text-neutral-800 dark:text-neutral-100 sm:text-5xl"
     >
-      Tu negocio merece una presencia digital a su altura.
+      Construyamos la solución que tu negocio necesita.
     </h2>
     <p
       class="mx-auto mt-5 max-w-2xl text-pretty text-lg text-neutral-600 dark:text-neutral-300"
     >
-      Cuéntanos sobre tu negocio. Te ayudaremos a definir qué tipo de sitio
-      necesitas y cuáles funcionalidades son realmente importantes.
+      Cuéntanos sobre tu negocio, tus requisitos técnicos y tu presupuesto. Definiremos contigo el alcance y los entregables.
     </p>
     <a
       href="/es/contact"
