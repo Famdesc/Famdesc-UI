@@ -25,32 +25,27 @@ const blogPosts: CollectionEntry<"blog">[] = spanishBlogEntries.sort(
 // Get all insights posts
 const insightPosts: CollectionEntry<"insights">[] = spanishInsightsEntries;
 
-// Separate the most recent post from others
-const mostRecentPost: CollectionEntry<"blog"> = blogPosts[0];
-const otherPosts: CollectionEntry<"blog">[] = blogPosts.slice(1);
+import { isGuide } from "@utils/blog";
 
-// Define variables for page content
-const title: string = "Tu Puente Hacia la Excelencia en Familia y Tecnología";
-const subTitle: string =
-  "Descubre las últimas novedades, consejos y análisis de Famdesc para enriquecer tus conexiones familiares y genealogía. Desde innovaciones tecnológicas hasta estrategias de desarrollo de software, nuestro blog es tu recurso indispensable para todo lo relacionado con la familia, la ciencia y la tecnología.";
-const secondTitle: string = "Perspectivas: Innovación y Conexión";
-const secondSubTitle: string =
-  "Mantente al tanto de las últimas tendencias y novedades en tecnología, innovación y redes sociales con los análisis del equipo de expertos de Famdesc.";
+const [mostRecentPost, ...otherPosts] = blogPosts.filter(entry => !isGuide(entry));
+const guides = blogPosts.filter(isGuide);
 
+const title = "El blog de Famdesc";
+const subTitle = "Historias de familia, ideas para explorar tus raíces y novedades de quienes construimos Famdesc.";
+const secondTitle = "Tecnología para familias";
 const pageTitle: string = `Blog | ${SITE.title}`;
 ---
 
 <MainLayout
   lang="es"
-  title={pageTitle}
+  title={pageTitle} meta={subTitle}
   structuredData={{
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": "https://famdesc.com/es/blog",
     url: "https://famdesc.com/es/blog",
     name: "Blog | Famdesc",
-    description:
-      "Mantente al tanto de las últimas tendencias y novedades en tecnología, innovación y redes sociales con los análisis del equipo de expertos de Famdesc.",
+    description: subTitle,
     isPartOf: {
       "@type": "WebSite",
       url: "https://famdesc.com/es",
@@ -80,6 +75,12 @@ const pageTitle: string = `Blog | ${SITE.title}`;
     </div>
   </section>
 
+  <!--Most recent blog post-->
+  <section
+    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
+  >
+    <CardBlogRecent blogEntry={mostRecentPost} recentBlogLocale="es" />
+  </section>
   <section
     class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
   >
@@ -92,13 +93,7 @@ const pageTitle: string = `Blog | ${SITE.title}`;
       }
     </div>
   </section>
-  <!--Most recent blog post-->
-  <section
-    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
-  >
-    <CardBlogRecent blogEntry={mostRecentPost} recentBlogLocale="es" />
-  </section>
-  <!--Insights section-->
+  {insightPosts.length > 0 && (
   <section
     class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
   >
@@ -108,9 +103,7 @@ const pageTitle: string = `Blog | ${SITE.title}`;
       >
         {secondTitle}
       </h2>
-      <p class="mt-1 text-pretty text-neutral-600 dark:text-neutral-400">
-        {secondSubTitle}
-      </p>
+
     </div>
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
@@ -120,4 +113,18 @@ const pageTitle: string = `Blog | ${SITE.title}`;
       }
     </div>
   </section>
+
+  )}
+  {guides.length > 0 && (
+    <details class="mx-auto max-w-[85rem] px-4 pb-12 text-neutral-800 dark:text-neutral-200 sm:px-6 lg:px-8">
+      <summary class="mb-6 cursor-pointer text-lg font-semibold">Guías para desarrolladores</summary>
+    <div class="grid gap-6 lg:grid-cols-2">
+      {
+        guides.map((blogEntry) => (
+          <CardBlog blogEntry={blogEntry} blogLocale="es" />
+        ))
+      }
+    </div>
+    </details>
+  )}
 </MainLayout>

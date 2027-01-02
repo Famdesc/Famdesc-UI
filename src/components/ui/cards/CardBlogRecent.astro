@@ -17,7 +17,7 @@ interface Props {
 <div class="grid gap-8 sm:grid-cols-2 sm:items-center">
   <!-- Container for the blog post's cover image -->
   <div class="sm:order-2">
-    <div class="relative rounded-lg pt-[50%] sm:pt-[100%]">
+    <div class="relative rounded-lg aspect-square">
       <Image
         class="absolute start-0 top-0 size-full rounded-xl object-cover"
         src={blogEntry.data.cardImage}
@@ -40,9 +40,10 @@ interface Props {
           ? `/${recentBlogLocale}/blog/${blogEntry.slug}/`
           : `/blog/${blogEntry.slug}/`}
       >
-        {blogEntry.data.description}
+        {blogEntry.data.title}
       </a>
     </h2>
+    <p class="mt-4 text-neutral-600 dark:text-neutral-300">{blogEntry.data.description}</p>
     <!-- Container for the author's avatar and metadata -->
     <div class="mt-6 flex items-center sm:mt-10">
       <AvatarBlogLarge blogEntry={blogEntry} />
@@ -62,7 +63,7 @@ interface Props {
         url={recentBlogLocale !== ""
           ? `/${recentBlogLocale}/blog/${blogEntry.slug}/`
           : `/blog/${blogEntry.slug}/`}
-        title="Read More"
+        title={recentBlogLocale === "fr" ? "Lire la suite" : recentBlogLocale === "es" ? "Leer más" : "Read more"}
         data-astro-prefetch
       />
     </div>

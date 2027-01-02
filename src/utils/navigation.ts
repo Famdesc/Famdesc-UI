@@ -4,6 +4,7 @@ const navBarLinks = [
   { name: "Products", url: "/products" },
   { name: "Services", url: "/services" },
   { name: "Projects", url: "/projects" },
+  { name: "Blog", url: "/blog" },
   { name: "About", url: "/about" },
   { name: "Contact", url: "/contact" },
 ];

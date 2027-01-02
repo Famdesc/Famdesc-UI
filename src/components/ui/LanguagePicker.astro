@@ -1,5 +1,16 @@
 ---
 import { languages as institutionalLanguages } from "@utils//ui";
+import { getCollection } from "astro:content";
+
+const blogMatch = Astro.url.pathname.match(/^\/(?:es\/|fr\/)?blog(?:\/(.+?))?\/?$/);
+const posts = blogMatch?.[1] ? await getCollection("blog") : [];
+const article = posts.find(post => post.slug === blogMatch?.[1]);
+function blogUrl(lang: string) {
+  const id = article?.id.split("/").slice(1).join("/");
+  const translated = posts.find(post => post.id === `${lang}/${id}`);
+  return (lang === "en" ? "" : "/" + lang) + "/blog/" + (translated ? translated.slug + "/" : "");
+}
+
 const isServices = /^\/(?:es\/|fr\/|de\/)?services\/?$/.test(Astro.url.pathname);
 const languages: Partial<Record<TLanguage, string>> = isServices ? { ...institutionalLanguages, de: "Deutsch" } : institutionalLanguages;
 
@@ -62,7 +73,7 @@ const currentLanguage: TLanguage = supportedLanguages.includes(
       Object.entries(languages).map(([lang, label]) => (
         <a
           class="flex items-center gap-x-3.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm text-neutral-800 hover:bg-neutral-100 focus:bg-neutral-100 focus:outline-none dark:text-neutral-400 dark:hover:bg-neutral-700 dark:hover:text-neutral-300 dark:focus:bg-neutral-700"
-          href={isServices ? `${lang === "en" ? "" : `/${lang}`}/services` : `/${lang === "en" ? "" : lang}`}
+          href={blogMatch ? blogUrl(lang) : isServices ? `${lang === "en" ? "" : `/${lang}`}/services` : `/${lang === "en" ? "" : lang}`}
           data-lang={lang}
           aria-current={lang === currentLanguage ? "true" : undefined}
         >
@@ -159,7 +170,7 @@ const currentLanguage: TLanguage = supportedLanguages.includes(
       const lang = link.dataset.lang as TLanguage | undefined;
 
       link.addEventListener("click", function (event) {
-        if (!lang) return;
+        if (!lang || link.pathname.includes("/blog/")) return;
         const picker = link.closest<HTMLElement>("[data-language-picker]");
         event.preventDefault();
 
@@ -179,7 +190,7 @@ const currentLanguage: TLanguage = supportedLanguages.includes(
 
         if (
           routeParts.length > 1 &&
-          (routeParts[0] === "blog" || routeParts[0] === "insights")
+          routeParts[0] === "insights"
         ) {
           const contentSlugParts = languages.includes(
             routeParts[1] as TLanguage,
