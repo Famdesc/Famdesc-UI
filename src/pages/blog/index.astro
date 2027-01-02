@@ -25,31 +25,26 @@ const blogPosts: CollectionEntry<"blog">[] = englishBlogEntries.sort(
 // Get all insights posts
 const insightPosts: CollectionEntry<"insights">[] = englishInsightsEntries;
 
-// Separate the most recent post from others
-const mostRecentPost: CollectionEntry<"blog"> = blogPosts[0];
-const otherPosts: CollectionEntry<"blog">[] = blogPosts.slice(1);
+import { isGuide } from "@utils/blog";
 
-// Define variables for page content
-const title: string = "Your Gateway to Excellence in Family and Technology";
-const subTitle: string =
-  "Discover the latest updates, tips, and insights from Famdesc to enrich your family connections and genealogy. From technological innovations to software development strategies, our blog is your essential resource for everything related to family, science, and technology.";
-const secondTitle: string = "Insights: Innovation and Connection";
-const secondSubTitle: string =
-  "Stay updated with the latest trends and news in technology, innovation, and social media with analyses from the Famdesc expert team.";
+const [mostRecentPost, ...otherPosts] = blogPosts.filter(entry => !isGuide(entry));
+const guides = blogPosts.filter(isGuide);
 
+const title = "The Famdesc blog";
+const subTitle = "Family stories, ideas for exploring your roots and news from the team building Famdesc.";
+const secondTitle = "Technology for families";
 const pageTitle: string = `Blog | ${SITE.title}`;
 ---
 
 <MainLayout
-  title={pageTitle}
+  title={pageTitle} meta={subTitle}
   structuredData={{
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": "https://famdesc.com/blog",
     url: "https://famdesc.com/blog",
     name: "Blog | Famdesc",
-    description:
-      "Stay updated with the latest trends and news in technology, innovation, and social media with analyses from the Famdesc expert team.",
+    description: subTitle,
     isPartOf: {
       "@type": "WebSite",
       url: "https://famdesc.com",
@@ -79,6 +74,12 @@ const pageTitle: string = `Blog | ${SITE.title}`;
     </div>
   </section>
 
+  <!--Most recent blog post-->
+  <section
+    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
+  >
+    <CardBlogRecent blogEntry={mostRecentPost} />
+  </section>
   <section
     class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
   >
@@ -87,13 +88,7 @@ const pageTitle: string = `Blog | ${SITE.title}`;
       {otherPosts.map((blogEntry) => <CardBlog blogEntry={blogEntry} />)}
     </div>
   </section>
-  <!--Most recent blog post-->
-  <section
-    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
-  >
-    <CardBlogRecent blogEntry={mostRecentPost} />
-  </section>
-  <!--Insights section-->
+  {insightPosts.length > 0 && (
   <section
     class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
   >
@@ -103,9 +98,7 @@ const pageTitle: string = `Blog | ${SITE.title}`;
       >
         {secondTitle}
       </h2>
-      <p class="mt-1 text-pretty text-neutral-600 dark:text-neutral-400">
-        {secondSubTitle}
-      </p>
+
     </div>
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
@@ -115,4 +108,14 @@ const pageTitle: string = `Blog | ${SITE.title}`;
       }
     </div>
   </section>
+
+  )}
+  {guides.length > 0 && (
+    <details class="mx-auto max-w-[85rem] px-4 pb-12 text-neutral-800 dark:text-neutral-200 sm:px-6 lg:px-8">
+      <summary class="mb-6 cursor-pointer text-lg font-semibold">Developer guides</summary>
+    <div class="grid gap-6 lg:grid-cols-2">
+      {guides.map((blogEntry) => <CardBlog blogEntry={blogEntry} />)}
+    </div>
+    </details>
+  )}
 </MainLayout>

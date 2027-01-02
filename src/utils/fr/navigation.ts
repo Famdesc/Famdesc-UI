@@ -3,6 +3,7 @@ const navBarLinks = [
   { name: "Produits", url: "/fr/products" },
   { name: "Services", url: "/fr/services" },
   { name: "Projets", url: "/fr/projects" },
+  { name: "Blog", url: "/fr/blog" },
   { name: "À propos", url: "/fr/about" },
   { name: "Contact", url: "/fr/contact" },
 ];

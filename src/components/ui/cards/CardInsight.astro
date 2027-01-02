@@ -18,7 +18,7 @@ interface Props {
 <!-- The anchor tag is the root container for the "Insight" card. It links to the insight detail page. -->
 <a
   class="group rounded-xl outline-none ring-zinc-500 transition duration-300 focus-visible:ring dark:ring-zinc-200 dark:focus:outline-none"
-  href={`/insights/${insightEntry.slug}/`}
+  href={`${insightEntry.id.startsWith("fr/") ? "/fr" : ""}/insights/${insightEntry.slug}/`}
 >
   <!-- This is the container for the insight's cover image. -->
   <div class="relative overflow-hidden rounded-xl pt-[50%] sm:pt-[70%]">
